@@ -56,6 +56,34 @@
             100% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
         }
 
+        /* --- ĐỒNG HỒ VIỆT NAM --- */
+        .clock-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', monospace;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .clock-widget span.dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--primary); box-shadow: 0 0 8px var(--primary);
+            animation: blink 1s infinite alternate;
+        }
+        @keyframes blink { from { opacity: 1; } to { opacity: 0.3; } }
+
         /* --- CẤU TRÚC TRANG --- */
         .page { display: none; min-height: 100vh; flex-direction: column; }
         .page.active { display: flex; animation: pageEnter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
@@ -90,9 +118,7 @@
             box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
             pointer-events: none;
         }
-        @keyframes rippleAnim {
-            to { transform: scale(5); opacity: 0; }
-        }
+        @keyframes rippleAnim { to { transform: scale(5); opacity: 0; } }
 
         /* --- NÚT BẤM --- */
         .btn {
@@ -110,16 +136,8 @@
             color: #000;
             box-shadow: 0 0 20px var(--primary-glow);
         }
-        .btn-primary:hover { 
-            background: #fff; 
-            box-shadow: 0 0 30px rgba(255,255,255,0.4);
-            color: #000;
-        }
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-primary:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,0.4); color: #000; }
+        .btn-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-secondary:hover { background: rgba(0, 255, 136, 0.1); }
 
         /* --- TRANG CHỦ --- */
@@ -143,19 +161,13 @@
             text-shadow: 0 0 40px rgba(255,255,255,0.1);
         }
         .home-title span { color: var(--primary); }
-        .home-desc { 
-            color: var(--text-muted); font-size: 18px; max-width: 500px; 
-            line-height: 1.6; margin-bottom: 48px; 
-        }
+        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; margin-bottom: 48px; }
         .home-actions { display: flex; gap: 16px; }
 
         /* --- TRANG GAME --- */
         .game-layout { padding: 120px 0 80px; }
         .page-header { text-align: center; margin-bottom: 60px; }
-        .page-header h1 { 
-            font-size: 48px; font-family: 'Space Grotesk', sans-serif; 
-            font-weight: 700; margin-bottom: 12px; letter-spacing: -1px;
-        }
+        .page-header h1 { font-size: 48px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 12px; letter-spacing: -1px; }
         .page-header p { color: var(--text-muted); font-size: 16px; }
 
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -164,32 +176,18 @@
             position: relative; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden;
             display: flex; flex-direction: column; justify-content: flex-end;
             text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.1);
-            background: var(--surface);
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: var(--surface); transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
         .card::before {
             content: ''; position: absolute; inset: 0; z-index: 2;
             border: 2px solid transparent; border-radius: 12px;
-            transition: border-color 0.4s;
-            pointer-events: none;
+            transition: border-color 0.4s; pointer-events: none;
         }
-        .card:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-glow);
-        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-glow); }
         .card:hover::before { border-color: var(--primary); }
-        
-        .card img { 
-            position: absolute; inset: 0; width: 100%; height: 100%; 
-            object-fit: cover; z-index: 0; transition: transform 0.6s; opacity: 0.8;
-        }
+        .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.6s; opacity: 0.8; }
         .card:hover img { transform: scale(1.08); opacity: 1; }
-        
-        .card::after {
-            content: ''; position: absolute; inset: 0; z-index: 1;
-            background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
-        }
-        
+        .card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 40%, transparent 70%); }
         .card-info { position: relative; z-index: 3; padding: 24px; pointer-events: none; }
         .card-info h3 { font-size: 22px; font-family: 'Space Grotesk', sans-serif; margin-bottom: 6px; color: #fff; }
         .card-info p { font-size: 13px; color: var(--primary); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
@@ -197,35 +195,28 @@
         /* --- TRANG VIDEO --- */
         .video-layout { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 120px 24px 60px; }
         .video-container { width: 100%; max-width: 960px; }
-        
         .video-box {
             width: 100%; aspect-ratio: 16/9; background: #000;
-            border-radius: 16px; overflow: hidden;
-            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 255, 136, 0.3);
             box-shadow: 0 0 50px rgba(0, 255, 136, 0.1), inset 0 0 20px rgba(0,0,0,1);
             position: relative;
         }
-        /* Hiệu ứng Scanline nhẹ trên video */
         .video-box::after {
             content: ''; position: absolute; inset: 0; pointer-events: none;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 2px, 3px 100%;
-            z-index: 2; opacity: 0.3;
+            background-size: 100% 2px, 3px 100%; z-index: 2; opacity: 0.3;
         }
-        
         .video-box video { width: 100%; height: 100%; object-fit: contain; z-index: 1; position: relative; }
         
         .video-meta {
-            margin-top: 32px; display: flex; justify-content: space-between;
-            align-items: center; gap: 20px; background: var(--surface);
-            padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            background: var(--surface); padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
         }
         .video-text h2 { font-size: 28px; font-family: 'Space Grotesk', sans-serif; margin-bottom: 6px; color: #fff; }
         .video-text p { color: var(--primary); font-size: 14px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
 
-        /* --- TRANG LIÊN HỆ --- */
+        /* --- TRANG LIÊN HỆ (Đã thêm ảnh AV và logo Discord SVG) --- */
         .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px; }
-        
         .contact-box {
             width: 100%; max-width: 650px; background: var(--surface);
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -234,24 +225,33 @@
             box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0, 255, 136, 0.05);
             position: relative; overflow: hidden;
         }
-        /* Góc cắt trang trí */
         .contact-box::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
             background: linear-gradient(90deg, transparent, var(--primary), transparent);
         }
 
-        .contact-img {
-            width: 130px; height: 130px; margin: 0 auto 32px;
-            border-radius: 12px; overflow: hidden; background: #000;
-            border: 1px solid rgba(255,255,255,0.1);
+        /* Khung chứa Avatar */
+        .contact-avatar {
+            width: 140px; height: 140px; margin: 0 auto 32px;
+            border-radius: 50%; overflow: hidden; background: #000;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .contact-img img { width: 100%; height: 100%; object-fit: cover; display: none; }
-        .contact-img img.active { display: block; }
+        .contact-avatar img { width: 100%; height: 100%; object-fit: cover; }
         
-        .contact-box h1 { font-size: 40px; font-family: 'Space Grotesk', sans-serif; margin-bottom: 16px; color: #fff; }
-        .contact-box p { color: var(--text-muted); margin-bottom: 40px; font-size: 16px; line-height: 1.6; }
+        /* Ảnh Game nhỏ hiển thị bên dưới Avatar nếu có */
+        .selected-game-wrap {
+            display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px;
+            background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0,255,136,0.2);
+            padding: 8px 16px; border-radius: 100px; width: fit-content; margin-left: auto; margin-right: auto;
+        }
+        .selected-game-wrap img { width: 24px; height: 24px; border-radius: 4px; object-fit: cover; display: none; }
+        .selected-game-wrap img.active { display: block; }
+        .selected-game-wrap span { font-size: 13px; color: var(--primary); font-weight: 600; }
+
+        .contact-box h1 { font-size: 36px; font-family: 'Space Grotesk', sans-serif; margin-bottom: 16px; color: #fff; }
+        .contact-box p { color: var(--text-muted); margin-bottom: 40px; font-size: 15px; line-height: 1.6; }
         
         .social-links { display: flex; flex-direction: column; gap: 16px; }
         .social-btn {
@@ -259,12 +259,24 @@
             background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
             color: var(--text); font-size: 16px; font-weight: 600; font-family: 'Space Grotesk', sans-serif;
             letter-spacing: 1px; text-transform: uppercase;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
         }
-        .social-btn:hover { 
-            background: rgba(0, 255, 136, 0.1); 
-            border-color: var(--primary); 
-            color: var(--primary); 
-            box-shadow: 0 0 20px var(--primary-glow);
+        .social-btn svg { width: 22px; height: 22px; fill: currentColor; transition: transform 0.3s; }
+        .social-btn:hover svg { transform: scale(1.1); }
+        
+        /* Hiệu ứng riêng cho nút Discord */
+        .social-btn.discord:hover { 
+            background: rgba(88, 101, 242, 0.15); 
+            border-color: #5865F2; 
+            color: #5865F2; 
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+        }
+        /* Hiệu ứng riêng cho nút TikTok */
+        .social-btn.tiktok:hover { 
+            background: rgba(255, 255, 255, 0.1); 
+            border-color: #fff; 
+            color: #fff; 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
         }
 
         /* --- NÚT QUAY LẠI --- */
@@ -288,9 +300,9 @@
             .home-actions { flex-direction: column; width: 100%; max-width: 300px; }
             .btn { width: 100%; }
             .video-meta { flex-direction: column; text-align: center; align-items: stretch; }
-            .video-text h2 { font-size: 24px; }
             .contact-box { padding: 40px 24px; }
             .nav-back { top: 16px; left: 16px; padding: 10px 16px; }
+            .clock-widget { bottom: 16px; right: 16px; font-size: 12px; padding: 8px 12px; }
         }
     </style>
 </head>
@@ -299,6 +311,12 @@
     <!-- Background -->
     <div class="bg-grid"></div>
     <div class="bg-glow"></div>
+
+    <!-- Đồng hồ Giờ Việt Nam -->
+    <div class="clock-widget">
+        <span class="dot"></span>
+        <span id="vn-time">--:--:--</span> (GMT+7)
+    </div>
 
     <!-- TRANG CHỦ -->
     <div id="page-home" class="page active">
@@ -371,17 +389,32 @@
         <a href="#home" onclick="go('home'); return false;" class="nav-back ripple-btn">Trang chủ</a>
         <div class="container contact-layout">
             <div class="contact-box">
-                <div class="contact-img">
-                    <img id="c-img" src="" alt="" onerror="this.classList.remove('active')">
+                
+                <!-- Ảnh đại diện AV.PNG -->
+                <div class="contact-avatar">
+                    <img src="av.PNG" alt="Avatar">
                 </div>
+
+                <!-- Game đã chọn (nếu có) -->
+                <div class="selected-game-wrap">
+                    <img id="c-img" src="" alt="" onerror="this.classList.remove('active')">
+                    <span id="c-game-name">Hỗ trợ 24/7</span>
+                </div>
+
                 <h1>LIÊN HỆ</h1>
                 <p id="c-desc">Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.</p>
                 
                 <div class="social-links">
-                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="social-btn ripple-btn">
-                        Discord
+                    <!-- Nút Discord trỏ thẳng vào Server -->
+                    <a href="https://discord.gg/Pg2s4bxszY" target="_blank" rel="noopener noreferrer" class="social-btn discord ripple-btn">
+                        <!-- Logo Discord vẽ bằng SVG -->
+                        <svg viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14h0C130.76,53.6,124.54,29.86,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                        </svg>
+                        Vào Server Discord
                     </a>
-                    <a href="https://www.tiktok.com/@096wsp" target="_blank" class="social-btn ripple-btn">
+                    
+                    <a href="https://www.tiktok.com/@096wsp" target="_blank" rel="noopener noreferrer" class="social-btn tiktok ripple-btn">
                         TikTok
                     </a>
                 </div>
@@ -390,6 +423,7 @@
     </div>
 
     <script>
+        // Dữ liệu Game
         const G = {
             valorant: { n: 'Valorant Mobile', d: 'FPS Chiến Thuật', i: 'images/valorant.jpg', v: 'video/video_valorant.MP4' },
             naruto: { n: 'Naruto Mobile', d: 'Ninja Huyền Thoại', i: 'images/naruto.jpg', v: 'video/video_naruto.mov' },
@@ -397,6 +431,21 @@
         };
 
         let currentGame = null;
+
+        // --- ĐỒNG HỒ GIỜ VIỆT NAM (GMT+7) ---
+        function updateClock() {
+            const now = new Date();
+            // Đổi sang múi giờ VN
+            const vnTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Ho_Chi_Minh"}));
+            
+            const h = String(vnTime.getHours()).padStart(2, '0');
+            const m = String(vnTime.getMinutes()).padStart(2, '0');
+            const s = String(vnTime.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('vn-time').textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
 
         // --- HIỆU ỨNG CLICK RIPPLE TỎA SÁNG ---
         document.addEventListener('click', function(e) {
@@ -411,7 +460,6 @@
             ripple.classList.add('ripple-effect');
             ripple.style.left = `${x}px`;
             ripple.style.top = `${y}px`;
-            // Kích thước ban đầu bằng 0
             ripple.style.width = '10px';
             ripple.style.height = '10px';
             ripple.style.marginLeft = '-5px';
@@ -452,13 +500,19 @@
                 if (hash === 'contact') {
                     const saved = sessionStorage.getItem('game');
                     const img = document.getElementById('c-img');
+                    const gameName = document.getElementById('c-game-name');
+                    
                     if (saved) {
                         const g = JSON.parse(saved);
                         img.src = g.i; 
                         img.classList.add('active');
-                        document.getElementById('c-desc').textContent = `Hệ thống đã ghi nhận bạn chọn ${g.n}. Nhấn Discord hoặc TikTok bên dưới để nhận tài khoản.`;
+                        gameName.textContent = g.n;
+                        gameName.style.color = '#00ff88';
+                        document.getElementById('c-desc').textContent = `Bạn đang quan tâm đến ${g.n}. Nhấn vào Discord bên dưới để nhận tài khoản.`;
                     } else {
                         img.classList.remove('active');
+                        gameName.textContent = 'Hỗ trợ 24/7';
+                        gameName.style.color = 'var(--text-muted)';
                         document.getElementById('c-desc').textContent = 'Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.';
                     }
                 }
