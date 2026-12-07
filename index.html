@@ -11,7 +11,7 @@
             --bg: #080c0a;
             --surface: #101613;
             --surface-hover: #16201b;
-            --primary: #34d399; /* Xanh ngọc lục bảo */
+            --primary: #34d399; 
             --primary-dark: #059669;
             --primary-glow: rgba(52, 211, 153, 0.15);
             --text: #f3f4f6;
@@ -31,7 +31,6 @@
             background-image: radial-gradient(circle at 50% 0%, var(--primary-glow) 0%, transparent 50%);
         }
 
-        /* --- CẤU TRÚC TRANG --- */
         .page { display: none; min-height: 100vh; flex-direction: column; }
         .page.active { display: flex; animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         
@@ -42,65 +41,34 @@
 
         .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-        /* --- HIỆU ỨNG CLICK RIPPLE MỀM MẠI --- */
         .ripple-btn {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            user-select: none;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            -webkit-tap-highlight-color: transparent;
+            position: relative; overflow: hidden; cursor: pointer; user-select: none;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; -webkit-tap-highlight-color: transparent;
         }
         .ripple-btn:active { transform: scale(0.97); }
         .ripple-effect {
-            position: absolute;
-            border-radius: 50%;
-            transform: scale(0);
+            position: absolute; border-radius: 50%; transform: scale(0);
             animation: rippleAnim 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-            background-color: rgba(52, 211, 153, 0.25);
-            pointer-events: none;
+            background-color: rgba(52, 211, 153, 0.25); pointer-events: none;
         }
         @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
-        /* --- NÚT BẤM CHUNG --- */
         .btn {
-            padding: 14px 32px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            font-family: inherit;
-            border: none;
-            letter-spacing: 0.3px;
+            padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 600;
+            font-family: inherit; border: none; letter-spacing: 0.3px;
         }
         .btn-primary {
-            background: var(--primary);
-            color: #000;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            background: var(--primary); color: #000; box-shadow: 0 4px 15px var(--primary-glow);
         }
         .btn-primary:hover { background: #6ee7b7; box-shadow: 0 6px 20px rgba(52, 211, 153, 0.3); }
 
-        /* --- ĐỒNG HỒ VIỆT NAM --- */
         .clock-widget {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 100;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 10px 16px;
-            border-radius: 100px;
-            font-family: monospace;
-            color: var(--primary);
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: fixed; bottom: 24px; right: 24px; z-index: 100;
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 10px 16px; border-radius: 100px; font-family: monospace;
+            color: var(--primary); font-size: 14px; font-weight: 600;
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
         .clock-widget span.dot {
             width: 6px; height: 6px; border-radius: 50%;
@@ -115,8 +83,7 @@
             align-items: center; justify-content: center; text-align: center;
         }
         .home-title {
-            font-size: clamp(55px, 10vw, 100px);
-            font-weight: 800; line-height: 1.1;
+            font-size: clamp(55px, 10vw, 100px); font-weight: 800; line-height: 1.1;
             letter-spacing: -0.03em; margin-bottom: 20px;
             background: linear-gradient(180deg, #fff 0%, #a7f3d0 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -136,20 +103,12 @@
             position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
             display: flex; flex-direction: column; justify-content: flex-end;
             text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.05);
-            background: var(--surface);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .card:hover { 
-            transform: translateY(-8px); 
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px var(--primary-glow);
-        }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px var(--primary-glow); }
         .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.6s; opacity: 0.7; }
         .card:hover img { transform: scale(1.08); opacity: 0.9; }
-        .card::after {
-            content: ''; position: absolute; inset: 0; z-index: 1;
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
-        }
+        .card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 50%, transparent 100%); }
         .card-info { position: relative; z-index: 2; padding: 24px; pointer-events: none; }
         .card-info h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; color: #fff; }
         .card-info p { font-size: 13px; color: var(--primary); font-weight: 600; }
@@ -158,34 +117,27 @@
         .video-layout { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 24px; }
         .video-container { width: 100%; max-width: 900px; }
         .video-box {
-            width: 100%; aspect-ratio: 16/9; background: #000;
-            border-radius: 24px; overflow: hidden;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 24px; overflow: hidden;
+            border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
         .video-box video { width: 100%; height: 100%; object-fit: contain; }
-        .video-meta {
-            margin-top: 24px; display: flex; justify-content: space-between;
-            align-items: center; gap: 20px; padding: 20px 0;
-        }
+        .video-meta { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
         .video-text h2 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
         .video-text p { color: var(--text-muted); font-size: 15px; }
 
         /* --- TRANG LIÊN HỆ --- */
         .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 100px 24px; }
         .contact-box {
-            width: 100%; max-width: 600px; background: var(--surface);
+            width: 100%; max-width: 500px; background: var(--surface);
             border: 1px solid var(--border); border-radius: 24px;
             padding: 40px; text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); position: relative;
         }
 
         .contact-avatar {
             width: 110px; height: 110px; margin: 0 auto 20px;
             border-radius: 50%; overflow: hidden; background: #000;
-            border: 3px solid var(--primary);
-            padding: 3px;
+            border: 3px solid var(--primary); padding: 3px;
             box-shadow: 0 0 20px var(--primary-glow);
         }
         .contact-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
@@ -200,42 +152,58 @@
         .contact-box h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; color: #fff; }
         .contact-box p { color: var(--text-muted); margin-bottom: 30px; font-size: 15px; line-height: 1.6; }
         
-        /* Khu vực chứa 3 nút Uiverse */
+        /* --- KHỐI NÚT ĐÃ ĐƯỢC CĂN ĐỀU --- */
         .uiverse-buttons-group {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            align-items: center;
-            margin-top: 10px;
+            display: flex; flex-direction: column; gap: 16px; margin-top: 10px; width: 100%;
         }
+
+        /* Nút Discord Server (Căn chỉnh lại) */
+        .btn-discord-server {
+            width: 100%; height: 54px; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.3);
+            background: linear-gradient(to right, rgba(5, 150, 105, 0.15), rgba(0, 0, 0, 0.4));
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            color: var(--primary); font-weight: 700; font-size: 16px; position: relative; overflow: hidden;
+            transition: all 0.3s; cursor: pointer; text-decoration: none;
+        }
+        .btn-discord-server:hover { background: rgba(52, 211, 153, 0.15); border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+        .btn-discord-server svg { width: 24px; height: 24px; fill: currentColor; }
+
+        /* Nút Telegram */
+        .btn-telegram {
+            width: 100%; height: 54px; border-radius: 12px; border: none;
+            background-color: rgb(42 171 238); color: white;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            font-weight: 700; font-size: 16px; transition: all 0.3s; cursor: pointer; text-decoration: none;
+            margin: 0 auto;
+        }
+        .btn-telegram:hover { background-color: #1e96d8; box-shadow: 0 4px 15px rgba(42, 171, 238, 0.4); }
+        .btn-telegram svg { width: 24px; height: 24px; fill: white; }
+
+        /* Nút Discord Cá nhân */
+        .btn-discord-user {
+            width: 100%; height: 54px; border-radius: 12px; border: none;
+            background: linear-gradient(to right, #4f4dd9, #2b60aa); color: white;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            font-weight: 600; font-size: 16px; transition: all 0.3s; cursor: pointer; text-decoration: none;
+            margin: 0 auto;
+        }
+        .btn-discord-user:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 77, 217, 0.3); }
+        .btn-discord-user svg { width: 22px; height: 22px; fill: white; }
 
         /* --- NÚT QUAY LẠI --- */
         .nav-back {
             position: fixed; top: 24px; left: 24px; z-index: 100;
             display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 20px; border-radius: 100px;
-            font-size: 14px; font-weight: 600;
+            padding: 12px 20px; border-radius: 100px; font-size: 14px; font-weight: 600;
             color: var(--text); text-decoration: none;
             background: var(--surface); border: 1px solid var(--border); transition: 0.3s;
         }
         .nav-back:hover { color: var(--primary); border-color: var(--primary); }
 
-        /* --- MOBILE --- */
-        @media (max-width: 768px) {
-            .game-grid { grid-template-columns: 1fr; gap: 16px; }
-            .card { aspect-ratio: 16/9; }
-            .video-meta { flex-direction: column; text-align: center; align-items: stretch; gap: 16px; }
-            .contact-box { padding: 32px 24px; }
-            .nav-back { top: auto; bottom: 24px; left: 24px; }
-            .clock-widget { bottom: 24px; right: 24px; }
-        }
-
         /* ========================================================= */
         /* ================= UIVERSE RADIO COMPONENT =============== */
         /* ========================================================= */
-        .radio-wrapper {
-            position: fixed; top: 24px; right: 24px; z-index: 1000;
-        }
+        .radio-wrapper { position: fixed; top: 24px; right: 24px; z-index: 1000; }
         .radio-inputs {
             position: relative; display: flex; flex-wrap: wrap; border-radius: 1rem;
             background: linear-gradient(145deg, #101613, #16201b);
@@ -271,12 +239,8 @@
         }
         .radio-inputs .radio input:checked + .name::before,
         .radio-inputs .radio input:checked + .name::after { animation: particles 0.8s ease-out forwards; }
-        .radio-inputs .radio .name::before {
-            background: #6ee7b7; box-shadow: 0 0 6px #6ee7b7; top: -10px; left: 50%; transform: translateX(-50%);
-        }
-        .radio-inputs .radio .name::after {
-            background: #34d399; box-shadow: 0 0 8px #34d399; bottom: -10px; left: 50%; transform: translateX(-50%);
-        }
+        .radio-inputs .radio .name::before { background: #6ee7b7; box-shadow: 0 0 6px #6ee7b7; top: -10px; left: 50%; transform: translateX(-50%); }
+        .radio-inputs .radio .name::after { background: #34d399; box-shadow: 0 0 8px #34d399; bottom: -10px; left: 50%; transform: translateX(-50%); }
         .radio-inputs .radio .name::after {
             content: ""; position: absolute; inset: 0; z-index: -1;
             background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(52, 211, 153, 0.4) 0%, transparent 50%);
@@ -284,45 +248,19 @@
         }
         .radio-inputs .radio input:checked + .name::after { opacity: 1; animation: sparkle-bg 1s ease-out forwards; }
         .radio-inputs .radio input:checked + .name { overflow: visible; }
-        .radio-inputs .radio input:checked + .name::before {
-            box-shadow: 0 0 6px #6ee7b7, 10px -10px 0 #6ee7b7, -10px -10px 0 #6ee7b7;
-            animation: multi-particles-top 0.8s ease-out forwards;
-        }
-        .radio-inputs .radio input:checked + .name::after {
-            box-shadow: 0 0 8px #34d399, 10px 10px 0 #34d399, -10px 10px 0 #34d399;
-            animation: multi-particles-bottom 0.8s ease-out forwards;
-        }
-        @keyframes select {
-            0% { transform: scale(0.95) translateY(2px); }
-            50% { transform: scale(1.05) translateY(-1px); }
-            100% { transform: scale(1) translateY(2px); }
-        }
-        @keyframes multi-particles-top {
-            0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-            40% { opacity: 0.8; }
-            100% { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0); box-shadow: 0 0 6px transparent, 20px -20px 0 transparent, -20px -20px 0 transparent; }
-        }
-        @keyframes multi-particles-bottom {
-            0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-            40% { opacity: 0.8; }
-            100% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0); box-shadow: 0 0 8px transparent, 20px 20px 0 transparent, -20px 20px 0 transparent; }
-        }
-        @keyframes sparkle-bg {
-            0% { opacity: 0; transform: scale(0.2); }
-            50% { opacity: 1; }
-            100% { opacity: 0; transform: scale(2); }
-        }
+        .radio-inputs .radio input:checked + .name::before { box-shadow: 0 0 6px #6ee7b7, 10px -10px 0 #6ee7b7, -10px -10px 0 #6ee7b7; animation: multi-particles-top 0.8s ease-out forwards; }
+        .radio-inputs .radio input:checked + .name::after { box-shadow: 0 0 8px #34d399, 10px 10px 0 #34d399, -10px 10px 0 #34d399; animation: multi-particles-bottom 0.8s ease-out forwards; }
+        @keyframes select { 0% { transform: scale(0.95) translateY(2px); } 50% { transform: scale(1.05) translateY(-1px); } 100% { transform: scale(1) translateY(2px); } }
+        @keyframes multi-particles-top { 0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0); box-shadow: 0 0 6px transparent, 20px -20px 0 transparent, -20px -20px 0 transparent; } }
+        @keyframes multi-particles-bottom { 0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0); box-shadow: 0 0 8px transparent, 20px 20px 0 transparent, -20px 20px 0 transparent; } }
+        @keyframes sparkle-bg { 0% { opacity: 0; transform: scale(0.2); } 50% { opacity: 1; } 100% { opacity: 0; transform: scale(2); } }
         .radio-inputs .radio .name::before {
             content: ""; position: absolute; inset: 0; border-radius: inherit;
             background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.6) 0%, transparent 50%);
             opacity: 0; transition: opacity 0.3s;
         }
         .radio-inputs .radio input:checked + .name::before { animation: ripple 0.8s ease-out; }
-        @keyframes ripple {
-            0% { opacity: 1; transform: scale(0.2); }
-            50% { opacity: 0.5; }
-            100% { opacity: 0; transform: scale(2.5); }
-        }
+        @keyframes ripple { 0% { opacity: 1; transform: scale(0.2); } 50% { opacity: 0.5; } 100% { opacity: 0; transform: scale(2.5); } }
         .radio-inputs .radio input:checked + .name { position: relative; }
         .radio-inputs .radio input:checked + .name::after {
             content: ""; position: absolute; inset: -2px; border-radius: inherit;
@@ -332,133 +270,24 @@
             animation: border-glow 1.5s ease-in-out infinite alternate;
         }
         @keyframes border-glow { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* --- MOBILE --- */
         @media (max-width: 768px) {
+            .game-grid { grid-template-columns: 1fr; gap: 16px; }
+            .card { aspect-ratio: 16/9; }
+            .video-meta { flex-direction: column; text-align: center; align-items: stretch; gap: 16px; }
+            .contact-box { padding: 30px 20px; }
+            .nav-back { top: auto; bottom: 24px; left: 24px; }
+            .clock-widget { bottom: 24px; right: 24px; }
             .radio-wrapper { position: relative; top: 0; right: 0; margin-bottom: 30px; display: flex; justify-content: center; width: 100%; }
             .radio-inputs { width: 100%; max-width: 320px; }
             .container { padding-top: 24px; }
         }
-
-        /* ========================================================= */
-        /* ================= UIVERSE BUTTON 1 (DISCORD) ============ */
-        /* ========================================================= */
-        .uiverse-btn-discord {
-            /* Tailwind classes converted to CSS */
-            display: flex; flex-direction: column; gap: 24px; max-width: 320px; margin: 0 auto; position: relative; z-index: 10; width: 100%;
-        }
-        .uiverse-btn-discord > button {
-            /* Tailwind classes converted to CSS */
-            position: relative; padding: 16px; border-radius: 16px;
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border: 2px solid rgba(52, 211, 153, 0.3); /* Đổi từ indigo sang Emerald */
-            background: linear-gradient(to bottom right, rgba(5, 150, 105, 0.2), rgba(0,0,0,0.6), rgba(0,0,0,0.8)); /* Màu xanh ngọc */
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            cursor: pointer; overflow: hidden; width: 100%;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .uiverse-btn-discord > button:hover {
-            box-shadow: 0 25px 50px -12px rgba(52, 211, 153, 0.3); /* Glow xanh */
-            transform: scale(1.02) translateY(-4px); /* Tailwind: hover:scale-[1.02] hover:-translate-y-1 */
-            border-color: rgba(52, 211, 153, 0.6);
-        }
-        .uiverse-btn-discord > button:active { transform: scale(0.95); }
-
-        .uiverse-btn-discord .shine-effect {
-            position: absolute; inset: 0;
-            background: linear-gradient(to right, transparent, rgba(52, 211, 153, 0.3), transparent); /* Đổi màu shine */
-            transform: translateX(-100%);
-            transition: transform 1s ease-out;
-        }
-        .uiverse-btn-discord > button:hover .shine-effect { transform: translateX(100%); }
-
-        .uiverse-btn-discord .overlay-effect {
-            position: absolute; inset: 0; border-radius: 16px;
-            background: linear-gradient(to right, rgba(52, 211, 153, 0.1), rgba(52, 211, 153, 0.2), rgba(52, 211, 153, 0.1));
-            opacity: 0; transition: opacity 0.5s;
-        }
-        .uiverse-btn-discord > button:hover .overlay-effect { opacity: 1; }
-
-        .uiverse-btn-discord .btn-content { position: relative; z-index: 10; display: flex; align-items: center; gap: 16px; }
-        
-        .uiverse-btn-discord .icon-wrap {
-            padding: 12px; border-radius: 8px;
-            background: linear-gradient(to bottom right, rgba(52, 211, 153, 0.3), rgba(5, 150, 105, 0.1));
-            backdrop-filter: blur(4px);
-            transition: all 0.3s;
-        }
-        .uiverse-btn-discord > button:hover .icon-wrap { background: linear-gradient(to bottom right, rgba(52, 211, 153, 0.4), rgba(5, 150, 105, 0.2)); }
-        
-        .uiverse-btn-discord .icon-wrap svg {
-            width: 28px; height: 28px; fill: #34d399; transition: all 0.3s;
-            filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07));
-        }
-        .uiverse-btn-discord > button:hover .icon-wrap svg { fill: #6ee7b7; transform: scale(1.1); }
-
-        .uiverse-btn-discord .text-wrap { flex: 1; text-align: left; }
-        .uiverse-btn-discord .text-wrap .title {
-            color: #34d399; font-weight: 700; font-size: 18px;
-            transition: color 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.1);
-        }
-        .uiverse-btn-discord > button:hover .text-wrap .title { color: #6ee7b7; }
-        .uiverse-btn-discord .text-wrap .subtitle {
-            color: rgba(52, 211, 153, 0.6); font-size: 14px; transition: color 0.3s;
-        }
-        .uiverse-btn-discord > button:hover .text-wrap .subtitle { color: rgba(167, 243, 208, 0.8); }
-
-        .uiverse-btn-discord .arrow-wrap {
-            opacity: 0.4; transition: all 0.3s;
-        }
-        .uiverse-btn-discord > button:hover .arrow-wrap { opacity: 1; transform: translateX(4px); }
-        .uiverse-btn-discord .arrow-wrap svg { width: 20px; height: 20px; color: #34d399; }
-
-        /* ========================================================= */
-        /* ================= UIVERSE BUTTON 2 (TELEGRAM) =========== */
-        /* ========================================================= */
-        .uiverse-btn-telegram {
-            transition: none 0.5s ease; display: flex; align-items: center; position: relative;
-            padding-left: 10px; padding-right: 10px; width: 140px; height: 50px; gap: 10px;
-            border: none; background-color: rgb(42 171 238); color: white; border-radius: 15px; cursor: pointer;
-            margin: 0 auto; text-decoration: none;
-        }
-        .uiverse-btn-telegram .telegram-text {
-            transition: none 0.3s ease; font-weight: bold; font-size: 1rem;
-        }
-        .uiverse-btn-telegram:hover .telegram-text {
-            display: none; position: absolute;
-        }
-        .uiverse-btn-telegram .telegram-svg {
-            width: 23px; height: 23px; transition: 0.8s;
-        }
-        .uiverse-btn-telegram:hover .telegram-svg {
-            margin-left: 40px; display: block; transform: rotate(50deg);
-        }
-
-        /* ========================================================= */
-        /* ================= UIVERSE BUTTON 3 (DISCORD USER) ======= */
-        /* ========================================================= */
-        .uiverse-btn-user {
-            font-family: inherit; font-size: 16px;
-            background: linear-gradient(to bottom, #4f4dd9 0%, #2b60aa 100%);
-            color: white; padding: 0.8em 1.2em; display: flex; align-items: center; justify-content: center;
-            border: none; border-radius: 25px; box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s; cursor: pointer; margin: 0 auto; text-decoration: none; width: 100%; max-width: 280px;
-        }
-        .uiverse-btn-user:hover { transform: translateY(-3px); box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3); }
-        .uiverse-btn-user:active { transform: scale(0.95); box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); }
-        .uiverse-btn-user span { display: block; margin-left: 0.4em; transition: all 0.3s; }
-        .uiverse-btn-user svg { width: 18px; height: 18px; fill: white; transition: all 0.3s; }
-        .uiverse-btn-user .svg-wrapper {
-            display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;
-            border-radius: 50%; background-color: rgba(255, 255, 255, 0.2);
-            margin-right: 0.5em; transition: all 0.3s;
-        }
-        .uiverse-btn-user:hover .svg-wrapper { background-color: rgba(255, 255, 255, 0.5); }
-        .uiverse-btn-user:hover svg { transform: rotate(360deg); }
-
     </style>
 </head>
 <body>
 
-    <!-- THANH ĐIỀU HƯỚNG (RADIO MENU) - HIỂN THỊ Ở MỌI TRANG -->
+    <!-- THANH ĐIỀU HƯỚNG (RADIO MENU) -->
     <div class="radio-wrapper">
         <div class="radio-inputs">
             <label class="radio">
@@ -559,59 +388,35 @@
                 <h1>Liên hệ</h1>
                 <p id="c-desc">Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.</p>
                 
-                <!-- KHU VỰC 3 NÚT UIVERSE -->
+                <!-- KHU VỰC 3 NÚT ĐÃ ĐƯỢC CĂN ĐỀU -->
                 <div class="uiverse-buttons-group">
                     
-                    <!-- From Uiverse.io by Itskrish01 - https://uiverse.io/Itskrish01/wise-wombat-45 -->
-                    <!-- MIT License, Copyright (c) Itskrish01 (itsKrish01) -->
-                    <div class="uiverse-btn-discord">
-                        <button onclick="window.open('https://discord.gg/Pg2s4bxszY', '_blank')">
-                            <div class="shine-effect"></div>
-                            <div class="overlay-effect"></div>
-                            <div class="btn-content">
-                                <div class="icon-wrap">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
-                                        <path d="M524.531 69.836a1.5 1.5 0 0 0-.764-.7A485.065 485.065 0 0 0 404.081 32.03a1.816 1.816 0 0 0-1.923.91 337.461 337.461 0 0 0-14.9 30.6 447.848 447.848 0 0 0-134.426 0 309.541 309.541 0 0 0-15.135-30.6 1.89 1.89 0 0 0-1.924-.91 483.689 483.689 0 0 0-119.688 37.107 1.712 1.712 0 0 0-.788.676C39.068 183.651 18.186 294.69 28.43 404.354a2.016 2.016 0 0 0 .765 1.375 487.666 487.666 0 0 0 146.825 74.189 1.9 1.9 0 0 0 2.063-.676A348.2 348.2 0 0 0 208.12 430.4a1.86 1.86 0 0 0-1.019-2.588 321.173 321.173 0 0 1-45.868-21.853 1.885 1.885 0 0 1-.185-3.126 251.047 251.047 0 0 0 9.109-7.137 1.819 1.819 0 0 1 1.9-.256c96.229 43.917 200.41 43.917 295.5 0a1.812 1.812 0 0 1 1.924.233 234.533 234.533 0 0 0 9.132 7.16 1.884 1.884 0 0 1-.162 3.126 301.407 301.407 0 0 1-45.89 21.83 1.875 1.875 0 0 0-1 2.611 391.055 391.055 0 0 0 30.014 48.815 1.864 1.864 0 0 0 2.063.7A486.048 486.048 0 0 0 610.7 405.729a1.882 1.882 0 0 0 .765-1.352c12.264-126.783-20.532-236.912-86.934-334.541zM222.491 337.58c-28.972 0-52.844-26.587-52.844-59.239s23.409-59.241 52.844-59.241c29.665 0 53.306 26.82 52.843 59.239 0 32.654-23.41 59.241-52.843 59.241zm195.38 0c-28.971 0-52.843-26.587-52.843-59.239s23.409-59.241 52.843-59.241c29.667 0 53.307 26.820 52.844 59.239 0 32.654-23.177 59.241-52.844 59.241z"></path>
-                                    </svg>
-                                </div>
-                                <div class="text-wrap">
-                                    <p class="title">Discord Server</p>
-                                    <p class="subtitle">Join community</p>
-                                </div>
-                                <div class="arrow-wrap">
-                                    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
-                                        <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </button>
-                    </div>
+                    <!-- Nút Discord Server (From Uiverse.io by Itskrish01) -->
+                    <a href="https://discord.gg/Pg2s4bxszY" target="_blank" class="btn-discord-server ripple-btn">
+                        <svg viewBox="0 0 640 512">
+                            <path d="M524.531 69.836a1.5 1.5 0 0 0-.764-.7A485.065 485.065 0 0 0 404.081 32.03a1.816 1.816 0 0 0-1.923.91 337.461 337.461 0 0 0-14.9 30.6 447.848 447.848 0 0 0-134.426 0 309.541 309.541 0 0 0-15.135-30.6 1.89 1.89 0 0 0-1.924-.91 483.689 483.689 0 0 0-119.688 37.107 1.712 1.712 0 0 0-.788.676C39.068 183.651 18.186 294.69 28.43 404.354a2.016 2.016 0 0 0 .765 1.375 487.666 487.666 0 0 0 146.825 74.189 1.9 1.9 0 0 0 2.063-.676A348.2 348.2 0 0 0 208.12 430.4a1.86 1.86 0 0 0-1.019-2.588 321.173 321.173 0 0 1-45.868-21.853 1.885 1.885 0 0 1-.185-3.126 251.047 251.047 0 0 0 9.109-7.137 1.819 1.819 0 0 1 1.9-.256c96.229 43.917 200.41 43.917 295.5 0a1.812 1.812 0 0 1 1.924.233 234.533 234.533 0 0 0 9.132 7.16 1.884 1.884 0 0 1-.162 3.126 301.407 301.407 0 0 1-45.89 21.83 1.875 1.875 0 0 0-1 2.611 391.055 391.055 0 0 0 30.014 48.815 1.864 1.864 0 0 0 2.063.7A486.048 486.048 0 0 0 610.7 405.729a1.882 1.882 0 0 0 .765-1.352c12.264-126.783-20.532-236.912-86.934-334.541zM222.491 337.58c-28.972 0-52.844-26.587-52.844-59.239s23.409-59.241 52.844-59.241c29.665 0 53.306 26.82 52.843 59.239 0 32.654-23.41 59.241-52.843 59.241zm195.38 0c-28.971 0-52.843-26.587-52.843-59.239s23.409-59.241 52.843-59.241c29.667 0 53.307 26.820 52.844 59.239 0 32.654-23.177 59.241-52.844 59.241z"></path>
+                        </svg>
+                        Vào Server Discord
+                    </a>
 
-                    <!-- From Uiverse.io by faxriddin20 - https://uiverse.io/faxriddin20/splendid-wolverine-24 -->
-                    <!-- MIT License, Copyright (c) faxriddin20 (Faxriddin) -->
-                    <a href="https://t.me/NguyenKhoi275" target="_blank" class="uiverse-btn-telegram">
-                        <svg style="fill:#FFFFFF;" class="telegram-svg" viewBox="0,0,256,256" xmlns="http://www.w3.org/2000/svg">
-                            <g style="mix-blend-mode: normal" text-anchor="none" font-size="none" font-weight="none" font-family="none" stroke-dashoffset="0" stroke-dasharray="" stroke-miterlimit="10" stroke-linejoin="miter" stroke-linecap="butt" stroke-width="1" stroke="none" fill-rule="nonzero" fill="#ffffff">
+                    <!-- Nút Telegram (From Uiverse.io by faxriddin20) -->
+                    <a href="https://t.me/NguyenKhoi275" target="_blank" class="btn-telegram ripple-btn">
+                        <svg viewBox="0,0,256,256" xmlns="http://www.w3.org/2000/svg">
+                            <g fill-rule="nonzero" fill="#ffffff">
                                 <g transform="scale(5.12,5.12)">
                                     <path d="M46.137,6.552c-0.75,-0.636 -1.928,-0.727 -3.146,-0.238h-0.002c-1.281,0.514 -36.261,15.518 -37.685,16.131c-0.259,0.09 -2.521,0.934 -2.288,2.814c0.208,1.695 2.026,2.397 2.248,2.478l8.893,3.045c0.59,1.964 2.765,9.21 3.246,10.758c0.3,0.965 0.789,2.233 1.646,2.494c0.752,0.29 1.5,0.025 1.984,-0.355l5.437,-5.043l8.777,6.845l0.209,0.125c0.596,0.264 1.167,0.396 1.712,0.396c0.421,0 0.825,-0.079 1.211,-0.237c1.315,-0.54 1.841,-1.793 1.896,-1.935l6.556,-34.077c0.4,-1.82 -0.156,-2.746 -0.694,-3.201zM22,32l-3,8l-3,-10l23,-17z"></path>
                                 </g>
                             </g>
                         </svg>
-                        <span class="telegram-text">Telegram</span>
+                        Telegram
                     </a>
 
-                    <!-- From Uiverse.io by MrD4rio - https://uiverse.io/MrD4rio/stupid-cougar-63 -->
-                    <!-- MIT License, Copyright (c) eirikvold, eirikvold, MrD4rio -->
-                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="uiverse-btn-user">
-                        <div class="svg-wrapper-1">
-                            <div class="svg-wrapper">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="40" height="40">
-                                    <path fill="none" d="M0 0h24v24H0z"></path>
-                                    <path fill="currentColor" d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"></path>
-                                </svg>
-                            </div>
-                        </div>
-                        <span>Discord cá nhân</span>
+                    <!-- Nút Discord Cá nhân (From Uiverse.io by MrD4rio) -->
+                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn-discord-user ripple-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                            <path fill="currentColor" d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"></path>
+                        </svg>
+                        Discord cá nhân
                     </a>
                 </div>
 
@@ -620,9 +425,7 @@
     </div>
 
     <script>
-        // From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7
-        // MIT License, Copyright (c) 00Kubi (Kubi), 00Kubi (Kubi)
-        
+        // From Uiverse.io by 00Kubi
         document.querySelectorAll('.radio-inputs .radio').forEach((label, index) => {
             label.addEventListener('click', () => {
                 if (index === 0) go('home');
@@ -639,47 +442,31 @@
 
         let currentGame = null;
 
-        // --- ĐỒNG HỒ GIỜ VIỆT NAM (GMT+7) ---
         function updateClock() {
             const now = new Date();
             const vnTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Ho_Chi_Minh"}));
-            
-            const h = String(vnTime.getHours()).padStart(2, '0');
-            const m = String(vnTime.getMinutes()).padStart(2, '0');
-            const s = String(vnTime.getSeconds()).padStart(2, '0');
-            
-            document.getElementById('vn-time').textContent = `${h}:${m}:${s}`;
+            document.getElementById('vn-time').textContent = `${String(vnTime.getHours()).padStart(2, '0')}:${String(vnTime.getMinutes()).padStart(2, '0')}:${String(vnTime.getSeconds()).padStart(2, '0')}`;
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // --- HIỆU ỨNG CLICK RIPPLE CƠ BẢN CỦA WEB ---
         document.addEventListener('click', function(e) {
             const target = e.target.closest('.ripple-btn');
             if (!target) return;
-
             const rect = target.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
             const ripple = document.createElement('span');
             ripple.classList.add('ripple-effect');
-            ripple.style.left = `${x}px`;
-            ripple.style.top = `${y}px`;
+            ripple.style.left = `${e.clientX - rect.left}px`;
+            ripple.style.top = `${e.clientY - rect.top}px`;
             ripple.style.width = '10px';
             ripple.style.height = '10px';
             ripple.style.marginLeft = '-5px';
             ripple.style.marginTop = '-5px';
-
             target.appendChild(ripple);
-
             setTimeout(() => { ripple.remove(); }, 600);
         });
 
-        // --- ROUTER ---
-        function go(route) { 
-            window.location.hash = '#' + route; 
-        }
+        function go(route) { window.location.hash = '#' + route; }
         function goVideo(id) { if (G[id]) window.location.hash = '#video/' + id; }
         function goContactFromVideo() {
             if (currentGame) sessionStorage.setItem('game', JSON.stringify(G[currentGame]));
@@ -689,7 +476,6 @@
         function router() {
             const hash = window.location.hash.replace('#', '') || 'home';
             const pages = { home: 'page-home', game: 'page-game', video: 'page-video', contact: 'page-contact' };
-            
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
             const radios = document.querySelectorAll('.radio-inputs input');
