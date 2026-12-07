@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apple ID Premium</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
         :root {
-            --bg: #030303;
-            --text: #F5F5F7;
-            --text-muted: #86868B;
-            --accent: #E3001B;
-            --surface: #121212;
-            --font-main: 'Inter', sans-serif;
-            --font-display: 'Space Grotesk', sans-serif;
+            --bg: #050505;
+            --surface: #0F0F0F;
+            --text: #EDEDED;
+            --text-muted: #888888;
+            --accent: #D40015;
+            --border: rgba(255, 255, 255, 0.08);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
         }
 
         * {
@@ -23,44 +24,31 @@
             box-sizing: border-box;
         }
 
-        html { scroll-behavior: smooth; }
-
         body {
             background-color: var(--bg);
             color: var(--text);
-            font-family: var(--font-main);
+            font-family: var(--font-sans);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
         }
 
-        /* --- BACKGROUND LIGHTING --- */
+        /* --- AMBIENT LIGHT --- */
         .ambient-light {
             position: fixed;
-            top: -20vh;
-            left: 50%;
+            top: 0; left: 50%;
             transform: translateX(-50%);
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(ellipse at top, rgba(227, 0, 27, 0.15) 0%, transparent 60%);
-            z-index: 0;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 0, 21, 0.08) 0%, transparent 60%);
+            z-index: -1;
             pointer-events: none;
-            animation: pulseLight 8s infinite alternate;
         }
 
-        @keyframes pulseLight {
-            0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
-        }
-
-        /* --- PAGE CONTAINERS --- */
+        /* --- PAGE SYSTEM --- */
         .page {
             display: none;
             opacity: 0;
-            position: relative;
-            z-index: 1;
             min-height: 100vh;
-            padding: 60px 24px;
+            padding: 80px 24px;
             align-items: center;
             justify-content: center;
         }
@@ -68,309 +56,355 @@
         .page.active {
             display: flex;
             flex-direction: column;
-            animation: pageFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeInPage 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
 
-        @keyframes pageFadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             width: 100%;
             margin: 0 auto;
         }
 
-        /* --- PAGE 1: /home (GIỚI THIỆU + 2 NÚT CTA) --- */
-        .home-hero {
+        /* --- TYPOGRAPHY & BUTTONS --- */
+        .heading-serif {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        /* --- PAGE: HOME --- */
+        .home-wrapper {
             text-align: center;
-            padding: 40px 0;
             max-width: 800px;
             margin: 0 auto;
+            padding-top: 10vh;
         }
 
         .home-tagline {
-            font-family: var(--font-display);
             color: var(--accent);
-            font-size: 14px;
-            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 20px;
-            animation: revealUp 0.8s ease forwards;
+            margin-bottom: 24px;
+            display: block;
         }
 
         .home-title {
-            font-size: clamp(50px, 10vw, 120px);
-            font-weight: 800;
-            line-height: 0.9;
-            letter-spacing: -0.04em;
-            background: linear-gradient(180deg, #FFF 0%, #999 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-family: var(--font-serif);
+            font-size: clamp(60px, 12vw, 120px);
+            line-height: 0.95;
             margin-bottom: 30px;
-            animation: revealUp 0.8s 0.1s ease forwards;
-            opacity: 0;
         }
 
         .home-desc {
-            font-size: clamp(16px, 2vw, 20px);
+            font-size: clamp(16px, 2vw, 18px);
             color: var(--text-muted);
-            line-height: 1.8;
+            line-height: 1.7;
             font-weight: 300;
-            margin-bottom: 50px;
-            animation: revealUp 0.8s 0.2s ease forwards;
-            opacity: 0;
+            max-width: 600px;
+            margin: 0 auto 50px;
         }
 
-        /* Nút CTA trang chủ */
-        .home-cta-group {
+        .home-actions {
             display: flex;
-            gap: 20px;
+            gap: 16px;
             justify-content: center;
             flex-wrap: wrap;
-            animation: revealUp 0.8s 0.3s ease forwards;
-            opacity: 0;
+        }
+
+        /* --- PAGE: GAME SHOWCASE --- */
+        .game-header {
             margin-bottom: 60px;
-            position: relative;
-            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
         }
 
-        .btn-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 40px;
-            border-radius: 100px;
-            font-size: 16px;
+        .game-header h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 5vw, 48px);
             font-weight: 600;
+        }
+
+        .game-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        /* Bố cục cân đối - 3 cột, ảnh không quá to */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .game-card {
+            display: flex;
+            flex-direction: column;
             text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-cta.primary {
-            background: var(--text);
-            color: var(--bg);
-            border: 1px solid var(--text);
-        }
-
-        .btn-cta.primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 30px rgba(255,255,255,0.2);
-        }
-
-        .btn-cta.secondary {
-            background: transparent;
             color: var(--text);
-            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
         }
 
-        .btn-cta.secondary:hover {
-            transform: translateY(-5px) scale(1.05);
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: 0 15px 30px rgba(227,0,27,0.15);
-            background: rgba(227,0,27,0.05);
-        }
-
-        .btn-cta:active {
-            transform: translateY(0) scale(0.95);
-        }
-
-        .decor-circle {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(227, 0, 27, 0.2) 0%, transparent 70%);
-            margin: 0 auto;
+        .game-card-img-wrapper {
+            width: 100%;
+            aspect-ratio: 4/3; /* Tỷ lệ vàng cho lưới 3 cột, không quá dài */
+            border-radius: 12px;
+            overflow: hidden;
             position: relative;
-            animation: pulseCircle 4s infinite alternate;
-            pointer-events: none;
+            margin-bottom: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
 
-        .decor-circle::after {
+        .game-card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Ánh sáng chuyển động khi hover */
+        .game-card-img-wrapper::after {
             content: '';
             position: absolute;
-            inset: 20px;
-            border-radius: 50%;
-            border: 1px solid rgba(227, 0, 27, 0.3);
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.6) 100%);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
         }
 
-        @keyframes pulseCircle {
-            from { transform: scale(1); opacity: 0.5; }
-            to { transform: scale(1.1); opacity: 1; }
+        .game-card:hover .game-card-img-wrapper {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 0, 21, 0.15);
+            transform: translateY(-4px);
         }
 
-        @keyframes revealUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .game-card:hover img {
+            transform: scale(1.04);
         }
 
-        /* --- PAGE 2: /game (DANH SÁCH GAME) --- */
-        .game-page-header {
-            text-align: center;
-            margin-bottom: 60px;
+        .game-card:hover .game-card-img-wrapper::after {
+            opacity: 0.4;
         }
 
-        .game-page-header h1 {
-            font-family: var(--font-display);
-            font-size: clamp(40px, 6vw, 60px);
-            letter-spacing: -2px;
-            margin-bottom: 10px;
-            animation: revealUp 0.6s ease forwards;
+        .game-card:active {
+            transform: translateY(0) scale(0.98);
         }
 
-        .game-page-header p {
+        .game-info h3 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .game-card:hover .game-info h3 {
+            color: var(--accent);
+        }
+
+        .game-info p {
             color: var(--text-muted);
-            animation: revealUp 0.6s 0.1s ease forwards;
-            opacity: 0;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
-        }
-
-        .game-item {
-            position: relative;
-            border-radius: 24px;
-            overflow: hidden;
-            background: var(--surface);
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .game-item:nth-child(1) { grid-column: span 7; aspect-ratio: 16/9; }
-        .game-item:nth-child(2) { grid-column: span 5; aspect-ratio: 4/5; }
-        .game-item:nth-child(3) { grid-column: span 12; aspect-ratio: 21/9; }
-
-        .game-item img {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 1;
-        }
-
-        .game-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
-            z-index: 2;
-        }
-
-        .game-content {
-            position: relative; z-index: 3; padding: 40px;
-            transform: translateY(20px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .game-title {
-            font-family: var(--font-display); font-size: clamp(24px, 4vw, 40px);
-            color: #FFF; margin-bottom: 8px;
-        }
-
-        .game-action {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--accent); font-size: 14px; font-weight: 600;
-            text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;
-        }
-
-        .game-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(227, 0, 27, 0.15);
-            border-color: rgba(227, 0, 27, 0.3);
-        }
-        .game-item:hover img { transform: scale(1.08); }
-        .game-item:hover .game-content { transform: translateY(0); }
-
-        /* --- PAGE 3: /contac (LIÊN HỆ) --- */
+        /* --- PAGE: CONTACT --- */
         .contact-wrapper {
-            text-align: center;
-            max-width: 600px;
+            max-width: 900px;
             margin: 0 auto;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
             align-items: center;
         }
 
-        .selected-game-img-wrapper {
-            width: 160px; height: 160px; border-radius: 36px;
-            overflow: hidden; margin-bottom: 30px;
-            box-shadow: 0 20px 50px rgba(227, 0, 27, 0.2);
-            border: 1px solid rgba(255,255,255,0.1);
-            position: relative;
-            display: none;
-            animation: revealUp 0.6s ease forwards;
+        .contact-left {
+            text-align: left;
         }
 
-        .selected-game-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .contact-right {
+            width: 100%;
+        }
 
         .contact-title {
-            font-family: var(--font-display); font-size: clamp(40px, 8vw, 70px);
-            font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: 16px;
-            animation: revealUp 0.6s ease forwards;
+            font-family: var(--font-serif);
+            font-size: clamp(48px, 8vw, 72px);
+            line-height: 1;
+            margin-bottom: 20px;
         }
 
-        .contact-title span { color: var(--accent); }
-
-        .contact-subtitle {
-            color: var(--text-muted); font-size: 16px; max-width: 400px;
-            margin: 0 auto 50px; line-height: 1.6;
-            animation: revealUp 0.6s 0.1s ease forwards; opacity: 0;
+        .contact-title span {
+            color: var(--accent);
+            font-style: italic;
         }
 
-        .contact-buttons {
-            display: flex; flex-direction: column; gap: 16px;
-            width: 100%; max-width: 400px;
-            animation: revealUp 0.6s 0.2s ease forwards; opacity: 0;
+        .contact-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 40px;
         }
 
-        .btn-contact {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 24px 32px; border-radius: 20px; text-decoration: none;
-            color: var(--text); font-weight: 600; font-size: 18px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+        /* Khung ảnh game đã chọn (nếu có) */
+        .selected-game-box {
+            display: none;
+            align-items: center;
+            gap: 20px;
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 40px;
         }
 
-        .btn-contact svg { width: 28px; height: 28px; transition: transform 0.3s; }
+        .selected-game-box img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
 
-        .btn-contact:hover {
-            background: rgba(255,255,255,0.08); transform: translateY(-2px);
-            border-color: rgba(255,255,255,0.2);
+        .selected-game-box h4 {
+            font-size: 16px;
+            font-weight: 500;
         }
-        .btn-contact:hover svg { transform: scale(1.1) rotate(-5deg); }
 
-        .btn-contact.discord {
-            background: linear-gradient(135deg, rgba(227,0,27,0.1), rgba(0,0,0,0));
-            border-color: rgba(227,0,27,0.3);
+        .selected-game-box p {
+            font-size: 13px;
+            color: var(--accent);
+            margin-top: 4px;
         }
-        .btn-contact.discord:hover {
-            background: linear-gradient(135deg, rgba(227,0,27,0.2), rgba(0,0,0,0.2));
-            box-shadow: 0 10px 30px rgba(227,0,27,0.15); border-color: var(--accent);
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
-        .btn-contact.tiktok { background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0)); }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            background: transparent;
+        }
+
+        .contact-btn svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: var(--surface);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-btn:hover svg {
+            transform: scale(1.1);
+        }
+
+        .contact-btn.discord:hover {
+            border-color: rgba(212, 0, 21, 0.5);
+            background: rgba(212, 0, 21, 0.05);
+        }
+
+        .contact-btn.discord svg { color: #5865F2; }
+        .contact-btn.tiktok svg { color: #FFFFFF; }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
-            .game-grid { grid-template-columns: 1fr; gap: 20px; }
-            .game-item:nth-child(1), .game-item:nth-child(2), .game-item:nth-child(3) {
-                grid-column: span 1; aspect-ratio: 4/3;
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
-            .game-content { padding: 24px; }
-            .game-title { font-size: 28px; }
-            .page { padding: 40px 20px; }
-            .home-cta-group { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto 60px; }
-            .btn-cta { width: 100%; }
+            .game-card-img-wrapper {
+                aspect-ratio: 16/9; /* Trên mobile dùng tỷ lệ ngang cho đẹp */
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .contact-left {
+                text-align: center;
+            }
+            .selected-game-box {
+                justify-content: center;
+                text-align: left;
+            }
+            .game-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .home-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -383,60 +417,62 @@
     <!-- ========================================== -->
     <div id="page-home" class="page">
         <div class="container">
-            <div class="home-hero">
-                <div class="home-tagline">PREMIUM APPLE ID SERVICE</div>
-                <h1 class="home-title">APPLE ID</h1>
-                <p class="home-desc">Trải nghiệm tựa game đỉnh cao không giới hạn vùng lãnh thổ. Dịch vụ cho mượn Apple ID tốc độ, bảo mật và chuyên nghiệp nhất dành riêng cho bạn. Kết nối đam mê, phá vỡ mọi rào cản.</p>
+            <div class="home-wrapper">
+                <span class="home-tagline">PREMIUM GAME ACCESS</span>
+                <h1 class="home-title">Apple ID.</h1>
+                <p class="home-desc">Dịch vụ cung cấp và cho mượn Apple ID để tải các tựa game độc quyền tại Trung Quốc. Trải nghiệm gaming không giới hạn với tốc độ và sự bảo mật tuyệt đối.</p>
                 
-                <!-- 2 NÚT CTA -->
-                <div class="home-cta-group">
-                    <a href="#" onclick="goToGame(); return false;" class="btn-cta primary">KHÁM PHÁ GAME</a>
-                    <a href="#" onclick="goToContactDirect(); return false;" class="btn-cta secondary">CONTACT</a>
+                <div class="home-actions">
+                    <a href="#" onclick="goToGame(); return false;" class="btn-primary">Khám phá Game</a>
+                    <a href="#" onclick="goToContactDirect(); return false;" class="btn-secondary">Contact</a>
                 </div>
-
-                <div class="decor-circle"></div>
             </div>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- TRANG 2: /game                            -->
+    <!-- TRANG 2: /game                             -->
     <!-- ========================================== -->
     <div id="page-game" class="page">
         <div class="container">
-            <div class="game-page-header">
-                <h1>GAME TRUNG QUỐC</h1>
-                <p>Chọn tựa game bạn muốn trải nghiệm</p>
+            <div class="game-header">
+                <div>
+                    <h1>Gaming Showcase</h1>
+                    <p>Trải nghiệm những tựa game đỉnh cao</p>
+                </div>
             </div>
             
-            <div class="game-grid">
+            <div class="showcase-grid">
                 <!-- Valorant -->
-                <a href="#" onclick="goToContact('valorant', 'VALORANT MOBILE'); return false;" class="game-item">
-                    <img src="valorant.jpg" alt="Valorant">
-                    <div class="game-overlay"></div>
-                    <div class="game-content">
-                        <h3 class="game-title">Valorant Mobile</h3>
-                        <div class="game-action">Chọn game này <span>→</span></div>
+                <a href="#" onclick="goToContact('valorant', 'Valorant Mobile'); return false;" class="game-card">
+                    <div class="game-card-img-wrapper">
+                        <img src="valorant.jpg" alt="Valorant Mobile">
+                    </div>
+                    <div class="game-info">
+                        <h3>Valorant Mobile</h3>
+                        <p>Đấu trường FPS chiến thuật 5v5.</p>
                     </div>
                 </a>
 
                 <!-- Naruto -->
-                <a href="#" onclick="goToContact('naruto', 'NARUTO MOBILE'); return false;" class="game-item">
-                    <img src="naruto.jpg" alt="Naruto">
-                    <div class="game-overlay"></div>
-                    <div class="game-content">
-                        <h3 class="game-title">Naruto Mobile</h3>
-                        <div class="game-action">Chọn game này <span>→</span></div>
+                <a href="#" onclick="goToContact('naruto', 'Naruto Mobile'); return false;" class="game-card">
+                    <div class="game-card-img-wrapper">
+                        <img src="naruto.jpg" alt="Naruto Mobile">
+                    </div>
+                    <div class="game-info">
+                        <h3>Naruto Mobile</h3>
+                        <p>Thế giới ninja 火影忍者 huyền thoại.</p>
                     </div>
                 </a>
 
                 <!-- Luffy -->
-                <a href="#" onclick="goToContact('luffy', 'ONE PIECE'); return false;" class="game-item">
-                    <img src="luffy.jpg" alt="One Piece">
-                    <div class="game-overlay"></div>
-                    <div class="game-content">
-                        <h3 class="game-title">One Piece: Hành Trình Tân Thế Giới</h3>
-                        <div class="game-action">Chọn game này <span>→</span></div>
+                <a href="#" onclick="goToContact('luffy', 'One Piece'); return false;" class="game-card">
+                    <div class="game-card-img-wrapper">
+                        <img src="luffy.jpg" alt="One Piece">
+                    </div>
+                    <div class="game-info">
+                        <h3>One Piece</h3>
+                        <p>Hành trình 航海王热血航线 vĩ đại.</p>
                     </div>
                 </a>
             </div>
@@ -450,31 +486,39 @@
         <div class="container">
             <div class="contact-wrapper">
                 
-                <!-- Ảnh game đã chọn (ẩn nếu chưa chọn) -->
-                <div class="selected-game-img-wrapper" id="selected-img-wrapper">
-                    <img id="contact-img" src="" alt="Game">
+                <div class="contact-left">
+                    <h1 class="contact-title">Contact<span>.</span></h1>
+                    <p class="contact-desc">Kết nối với chúng tôi để nhận thông tin tài khoản và bắt đầu tải game ngay lập tức.</p>
+                    
+                    <!-- Khung hiển thị game đã chọn -->
+                    <div class="selected-game-box" id="selected-game-box">
+                        <img id="contact-img" src="" alt="Selected Game">
+                        <div>
+                            <h4 id="contact-game-name">Game Name</h4>
+                            <p>Đã chọn</p>
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="contact-title" id="contact-title">CONTACT <span>US</span></h1>
-                <p class="contact-subtitle" id="contact-desc">Bạn cần hỗ trợ tải game hoặc nhận Apple ID? Hãy liên hệ ngay qua các nền tảng dưới đây.</p>
+                <div class="contact-right">
+                    <div class="contact-links">
+                        <a href="https://discord.com/users/376774689961279499" target="_blank" class="contact-btn discord">
+                            <span>Discord</span>
+                            <svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
+                        </a>
 
-                <div class="contact-buttons">
-                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn-contact discord">
-                        <span>DISCORD</span>
-                        <svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
-                    </a>
-
-                    <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn-contact tiktok">
-                        <span>TIKTOK</span>
-                        <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
-                    </a>
+                        <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="contact-btn tiktok">
+                            <span>TikTok</span>
+                            <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
+                        </a>
+                    </div>
                 </div>
+
             </div>
         </div>
     </div>
 
     <script>
-        // --- HÀM ĐIỀU HƯỚNG CORE ---
         function renderRoute() {
             const path = window.location.pathname;
             const hash = window.location.hash;
@@ -485,78 +529,61 @@
                 contact: document.getElementById('page-contact')
             };
 
-            // Ẩn tất cả các trang
             Object.values(pages).forEach(p => p.classList.remove('active'));
 
-            // Xác định route hiện tại (ưu tiên hash, fallback về path)
-            let route = 'home'; // Mặc định
+            let route = 'home';
             if (hash === '#game' || path.includes('/game')) route = 'game';
             else if (hash === '#contac' || path.includes('/contac')) route = 'contact';
 
-            // Hiển thị trang tương ứng
             pages[route].classList.add('active');
-            window.scrollTo(0, 0); // Cuộn lên đầu
+            window.scrollTo(0, 0);
 
-            // --- XỬ LÝ RIÊNG CHO TRANG CONTACT ---
+            // Xử lý hiển thị thông tin game ở trang Contact
             if (route === 'contact') {
                 const savedGame = sessionStorage.getItem('selectedGame');
-                const imgWrapper = document.getElementById('selected-img-wrapper');
-                const title = document.getElementById('contact-title');
-                const desc = document.getElementById('contact-desc');
-
+                const gameBox = document.getElementById('selected-game-box');
+                
                 if (savedGame) {
                     const game = JSON.parse(savedGame);
                     document.getElementById('contact-img').src = game.img;
-                    imgWrapper.style.display = 'block';
-                    title.innerHTML = `GET <span>${game.name}</span>`;
-                    desc.innerText = `Bạn đã chọn ${game.name}. Bấm vào Discord hoặc TikTok bên dưới để nhận hỗ trợ ngay.`;
+                    document.getElementById('contact-game-name').innerText = game.name;
+                    gameBox.style.display = 'flex';
                 } else {
-                    // Nếu không có game nào được chọn
-                    imgWrapper.style.display = 'none';
-                    title.innerHTML = `CONTACT <span>US</span>`;
-                    desc.innerText = "Bạn cần hỗ trợ tải game hoặc nhận Apple ID? Hãy liên hệ ngay qua các nền tảng dưới đây.";
+                    gameBox.style.display = 'none';
                 }
             }
         }
 
-        // --- HÀM ĐIỀU HƯỚNG TỪ /home SANG /game ---
         function goToGame() {
             history.pushState({ page: 'game' }, '', '/game');
             renderRoute();
         }
 
-        // --- HÀM ĐIỀU HƯỚNG TỪ /home SANG /contac (KHÔNG CÓ GAME) ---
         function goToContactDirect() {
-            sessionStorage.removeItem('selectedGame'); // Xóa game cũ nếu có
+            sessionStorage.removeItem('selectedGame');
             history.pushState({ page: 'contact' }, '', '/contac');
             renderRoute();
         }
 
-        // --- HÀM CHUYỂN SANG CONTACT TỪ TRANG GAME ---
         function goToContact(gameId, gameName) {
             const gameData = {
                 img: `${gameId}.jpg`,
                 name: gameName
             };
             sessionStorage.setItem('selectedGame', JSON.stringify(gameData));
-            
             history.pushState({ page: 'contact' }, '', '/contac');
             renderRoute();
         }
 
-        // --- LẮNG NGHE SỰ KIỆN ---
         window.addEventListener('popstate', renderRoute);
 
-        // --- KHỞI CHẠY LẦN ĐẦU ---
         document.addEventListener('DOMContentLoaded', () => {
-            // Xử lý fallback: Nếu truy cập trực tiếp vào /game hoặc /contac mà không qua index
             const path = window.location.pathname;
             if (path.includes('/game') && !window.location.hash) {
                 history.replaceState(null, '', '/#game');
             } else if (path.includes('/contac') && !window.location.hash) {
                 history.replaceState(null, '', '/#contac');
             }
-
             renderRoute();
         });
     </script>
