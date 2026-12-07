@@ -3,28 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hỗ Trợ Apple ID - Tải Game Trung</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome cho icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Hỗ Trợ Apple ID - Game Trung</title>
+    <style>
+        /* Reset & Font */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #050505;
+            color: white;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng ánh sáng đỏ mờ ở nền */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(255, 0, 60, 0.15) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* KHU VỰC TIÊU ĐỀ */
+        .title-area {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+            transform: skewX(-10deg);
+            margin-bottom: -5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: 60px;
+            font-weight: 900;
+            font-style: italic;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 0, 60, 0.8);
+            line-height: 1;
+            letter-spacing: 2px;
+            transform: skewX(-10deg);
+        }
+
+        .banner {
+            background: #ff003c;
+            transform: skewX(-10deg);
+            padding: 10px;
+            margin: 15px auto;
+            width: 90%;
+            border: 2px solid white;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+        }
+
+        .banner h3 {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .banner p {
+            font-size: 9px;
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        /* KHU VỰC NÚT GAME */
+        .game-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .game-card {
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 8px;
+            width: 95px;
+            height: 95px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Hiệu ứng khi lướt chuột vào nút game */
+        .game-card:hover {
+            border-color: #ff003c;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6), inset 0 0 15px rgba(255, 0, 60, 0.3);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Hiệu ứng bấm (lún xuống) */
+        .game-card:active {
+            transform: translateY(2px) scale(0.95);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 1);
+        }
+
+        /* KHU VỰC LIÊN HỆ */
+        .contact-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .contact-section h3 {
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Nút liên hệ */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-discord {
+            background: linear-gradient(45deg, #ff003c, #ff4d6d);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        }
+
+        .btn-tiktok {
+            background: linear-gradient(45deg, #111, #333);
+            border: 1px solid #ff003c;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(255, 0, 60, 0.8);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .main-title { font-size: 45px; }
+            .game-card { width: 80px; height: 80px; }
+            .banner h3 { font-size: 14px; }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="bg-glow"></div>
-
     <div class="container">
-        <!-- Header / Logo -->
-        <header class="header">
-            <div class="logo-box">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Valorant_logo.svg/1200px-Valorant_logo.svg.png" alt="Valorant Logo" class="logo-img">
-            </div>
-            <div class="header-text">
-                <h1>无畏契约</h1>
-                <p>VALORANT MOBILE</p>
-            </div>
-        </header>
-
-        <!-- Title Area -->
+        
+        <!-- TIÊU ĐỀ -->
         <div class="title-area">
             <h2 class="sub-title">HỖ TRỢ CHO MƯỢN</h2>
             <h1 class="main-title">APPLE ID</h1>
@@ -34,81 +228,38 @@
             </div>
         </div>
 
-        <!-- Game Icons -->
+        <!-- NÚT GAME (BẤM VÀO LÀ QUA DISCORD) -->
         <div class="game-grid">
-            <!-- Game 1 -->
-            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Valorant_logo.svg/1200px-Valorant_logo.svg.png" alt="Valorant">
-                <span>VALORANT<br>MOBILE</span>
+            <!-- Nút Valorant -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
+                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334067424464977/F9692AB4-EDE5-48EE-80F7-2D4407E93819.png" alt="Valorant">
             </a>
-            <!-- Game 2 -->
-            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
-                <img src="https://play-lh.googleusercontent.com/9V340vX9Xz7O9g5p2N4_5X7X9Y2Z3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7H8G9F0" alt="Naruto">
-                <span>火影忍者</span>
+            <!-- Nút Naruto -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
+                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334063221645383/IMG_6990.png" alt="Naruto">
             </a>
-            <!-- Game 3 -->
-            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
-                <img src="https://play-lh.googleusercontent.com/8T230uW8Wy6N8f4o1M3_4W6W8X1Y2Z3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7H8G9F0" alt="One Piece">
-                <span>航海王热血航线</span>
+            <!-- Nút Luffy -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
+                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334059237318666/IMG_6991.png" alt="One Piece">
             </a>
-            <!-- Nút More -->
-            <div class="game-card more-card">
-                <i class="fa-solid fa-ellipsis"></i>
-            </div>
         </div>
 
-        <!-- Features / Buttons -->
-        <div class="features-list">
-            <div class="feature-item">
-                <i class="fa-solid fa-tag"></i>
-                <div>
-                    <h4>HỖ TRỢ CÓ PHÍ</h4>
-                    <p>( Nhưng rẻ hơn khi bạn phải thuê sổ Trung )</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-bolt"></i>
-                <div>
-                    <h4>HỖ TRỢ NHANH GỌN</h4>
-                </div>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-headset"></i>
-                <div>
-                    <h4>HƯỚNG DẪN ĐẦY ĐỦ</h4>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Area -->
+        <!-- LIÊN HỆ TRỰC TIẾP -->
         <div class="contact-section">
             <h3>LIÊN HỆ NGAY</h3>
             <div class="contact-buttons">
-                <!-- Discord Button -->
-                <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn btn-discord" onclick="playSoundAndRedirect(event)">
-                    <i class="fa-brands fa-discord"></i> DISCORD
+                <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn btn-discord">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
+                    DISCORD
                 </a>
-                <!-- TikTok Button -->
-                <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn btn-tiktok" onclick="playSoundAndRedirect(event)">
-                    <i class="fa-brands fa-tiktok"></i> TIKTOK
+                <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn btn-tiktok">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
+                    TIKTOK
                 </a>
-            </div>
-        </div>
-
-        <!-- Fake Phone Mockup -->
-        <div class="phone-mockup">
-            <div class="phone-screen">
-                <i class="fa-brands fa-apple apple-icon"></i>
-                <h3>Apple ID</h3>
-                <div class="id-tag">@minhkhai</div>
             </div>
         </div>
 
     </div>
 
-    <!-- Âm thanh click -->
-    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
-
-    <script src="script.js"></script>
 </body>
 </html>
