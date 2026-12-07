@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ Trợ Apple ID - Tải Game Trung</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- Header / Logo -->
+        <header class="header">
+            <div class="logo-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Valorant_logo.svg/1200px-Valorant_logo.svg.png" alt="Valorant Logo" class="logo-img">
+            </div>
+            <div class="header-text">
+                <h1>无畏契约</h1>
+                <p>VALORANT MOBILE</p>
+            </div>
+        </header>
+
+        <!-- Title Area -->
+        <div class="title-area">
+            <h2 class="sub-title">HỖ TRỢ CHO MƯỢN</h2>
+            <h1 class="main-title">APPLE ID</h1>
+            <div class="banner">
+                <h3>ĐỂ TẢI CÁC GAME TRUNG</h3>
+                <p>( VALORANT MOBILE, 火影忍者, 航海王热血航线, ... )</p>
+            </div>
+        </div>
+
+        <!-- Game Icons -->
+        <div class="game-grid">
+            <!-- Game 1 -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Valorant_logo.svg/1200px-Valorant_logo.svg.png" alt="Valorant">
+                <span>VALORANT<br>MOBILE</span>
+            </a>
+            <!-- Game 2 -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
+                <img src="https://play-lh.googleusercontent.com/9V340vX9Xz7O9g5p2N4_5X7X9Y2Z3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7H8G9F0" alt="Naruto">
+                <span>火影忍者</span>
+            </a>
+            <!-- Game 3 -->
+            <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card" onclick="playSoundAndRedirect(event)">
+                <img src="https://play-lh.googleusercontent.com/8T230uW8Wy6N8f4o1M3_4W6W8X1Y2Z3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7H8G9F0" alt="One Piece">
+                <span>航海王热血航线</span>
+            </a>
+            <!-- Nút More -->
+            <div class="game-card more-card">
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+        <!-- Features / Buttons -->
+        <div class="features-list">
+            <div class="feature-item">
+                <i class="fa-solid fa-tag"></i>
+                <div>
+                    <h4>HỖ TRỢ CÓ PHÍ</h4>
+                    <p>( Nhưng rẻ hơn khi bạn phải thuê sổ Trung )</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                    <h4>HỖ TRỢ NHANH GỌN</h4>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <h4>HƯỚNG DẪN ĐẦY ĐỦ</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Area -->
+        <div class="contact-section">
+            <h3>LIÊN HỆ NGAY</h3>
+            <div class="contact-buttons">
+                <!-- Discord Button -->
+                <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn btn-discord" onclick="playSoundAndRedirect(event)">
+                    <i class="fa-brands fa-discord"></i> DISCORD
+                </a>
+                <!-- TikTok Button -->
+                <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn btn-tiktok" onclick="playSoundAndRedirect(event)">
+                    <i class="fa-brands fa-tiktok"></i> TIKTOK
+                </a>
+            </div>
+        </div>
+
+        <!-- Fake Phone Mockup -->
+        <div class="phone-mockup">
+            <div class="phone-screen">
+                <i class="fa-brands fa-apple apple-icon"></i>
+                <h3>Apple ID</h3>
+                <div class="id-tag">@minhkhai</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Âm thanh click -->
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
