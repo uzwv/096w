@@ -3,20 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apple ID Premium - Game Center</title>
+    <title>Apple ID Premium</title>
     <style>
-        /* --- RESET & FONTS --- */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap');
 
         :root {
             --bg: #030303;
             --text: #F5F5F7;
             --text-muted: #86868B;
-            --accent: #E3001B; /* Crimson Red */
-            --accent-glow: rgba(227, 0, 27, 0.4);
+            --accent: #E3001B;
             --surface: #121212;
-            --surface-hover: #1A1A1A;
-            --nav-bg: rgba(3, 3, 3, 0.8);
             --font-main: 'Inter', sans-serif;
             --font-display: 'Space Grotesk', sans-serif;
         }
@@ -27,9 +23,7 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg);
@@ -37,9 +31,10 @@
             font-family: var(--font-main);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
         }
 
-        /* --- BACKGROUND LIGHTING ANIMATION --- */
+        /* --- BACKGROUND LIGHTING --- */
         .ambient-light {
             position: fixed;
             top: -20vh;
@@ -58,61 +53,21 @@
             100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
         }
 
-        /* --- NAVIGATION --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--nav-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 100;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--text);
-        }
-
-        /* --- LAYOUT & PAGES --- */
+        /* --- PAGE CONTAINERS --- */
         .page {
             display: none;
             opacity: 0;
             position: relative;
             z-index: 1;
-            padding-top: 100px;
             min-height: 100vh;
+            padding: 60px 24px;
+            align-items: center;
+            justify-content: center;
         }
 
         .page.active {
-            display: block;
+            display: flex;
+            flex-direction: column;
             animation: pageFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -123,50 +78,130 @@
 
         .container {
             max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
-            padding: 0 24px;
         }
 
-        /* --- HERO SECTION (HOME) --- */
-        .hero {
+        /* --- PAGE 1: /home (GIỚI THIỆU + 2 NÚT CTA) --- */
+        .home-hero {
             text-align: center;
-            padding: 80px 0 60px;
-            position: relative;
+            padding: 40px 0;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
-        .hero-tagline {
+        .home-tagline {
             font-family: var(--font-display);
             color: var(--accent);
             font-size: 14px;
             letter-spacing: 4px;
             text-transform: uppercase;
             margin-bottom: 20px;
-            display: inline-block;
             animation: revealUp 0.8s ease forwards;
         }
 
-        .hero h1 {
-            font-size: clamp(60px, 12vw, 140px);
+        .home-title {
+            font-size: clamp(50px, 10vw, 120px);
             font-weight: 800;
             line-height: 0.9;
             letter-spacing: -0.04em;
             background: linear-gradient(180deg, #FFF 0%, #999 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 24px;
+            margin-bottom: 30px;
             animation: revealUp 0.8s 0.1s ease forwards;
             opacity: 0;
         }
 
-        .hero p {
+        .home-desc {
             font-size: clamp(16px, 2vw, 20px);
             color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.6;
+            line-height: 1.8;
             font-weight: 300;
+            margin-bottom: 50px;
             animation: revealUp 0.8s 0.2s ease forwards;
             opacity: 0;
+        }
+
+        /* Nút CTA trang chủ */
+        .home-cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: revealUp 0.8s 0.3s ease forwards;
+            opacity: 0;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 40px;
+            border-radius: 100px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta.primary {
+            background: var(--text);
+            color: var(--bg);
+            border: 1px solid var(--text);
+        }
+
+        .btn-cta.primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-cta.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-cta.secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 15px 30px rgba(227,0,27,0.15);
+            background: rgba(227,0,27,0.05);
+        }
+
+        .btn-cta:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .decor-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(227, 0, 27, 0.2) 0%, transparent 70%);
+            margin: 0 auto;
+            position: relative;
+            animation: pulseCircle 4s infinite alternate;
+            pointer-events: none;
+        }
+
+        .decor-circle::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(227, 0, 27, 0.3);
+        }
+
+        @keyframes pulseCircle {
+            from { transform: scale(1); opacity: 0.5; }
+            to { transform: scale(1.1); opacity: 1; }
         }
 
         @keyframes revealUp {
@@ -174,44 +209,24 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- CTA BUTTON --- */
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--text);
-            color: var(--bg);
-            padding: 18px 36px;
-            border-radius: 100px;
-            font-weight: 600;
-            font-size: 16px;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            animation: revealUp 0.8s 0.3s ease forwards;
-            opacity: 0;
+        /* --- PAGE 2: /game (DANH SÁCH GAME) --- */
+        .game-page-header {
+            text-align: center;
+            margin-bottom: 60px;
         }
 
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(255,255,255,0.2);
-        }
-
-        /* --- GAMING SHOWCASE --- */
-        .showcase {
-            padding: 60px 0 100px;
-        }
-
-        .section-header {
-            margin-bottom: 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-
-        .section-header h2 {
+        .game-page-header h1 {
             font-family: var(--font-display);
-            font-size: 32px;
-            letter-spacing: -1px;
+            font-size: clamp(40px, 6vw, 60px);
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            animation: revealUp 0.6s ease forwards;
+        }
+
+        .game-page-header p {
+            color: var(--text-muted);
+            animation: revealUp 0.6s 0.1s ease forwards;
+            opacity: 0;
         }
 
         .game-grid {
@@ -220,7 +235,6 @@
             gap: 24px;
         }
 
-        /* Bố cục so le độc đáo - Không dùng card vuông */
         .game-item {
             position: relative;
             border-radius: 24px;
@@ -234,276 +248,129 @@
             justify-content: flex-end;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             border: 1px solid rgba(255,255,255,0.05);
-            transform-style: preserve-3d;
         }
 
-        .game-item:nth-child(1) {
-            grid-column: span 7;
-            aspect-ratio: 16/9;
-        }
-
-        .game-item:nth-child(2) {
-            grid-column: span 5;
-            aspect-ratio: 4/5;
-        }
-
-        .game-item:nth-child(3) {
-            grid-column: span 12;
-            aspect-ratio: 21/9;
-        }
+        .game-item:nth-child(1) { grid-column: span 7; aspect-ratio: 16/9; }
+        .game-item:nth-child(2) { grid-column: span 5; aspect-ratio: 4/5; }
+        .game-item:nth-child(3) { grid-column: span 12; aspect-ratio: 21/9; }
 
         .game-item img {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
             transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 1;
         }
 
         .game-overlay {
-            position: absolute;
-            inset: 0;
+            position: absolute; inset: 0;
             background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
             z-index: 2;
-            transition: opacity 0.3s;
         }
 
         .game-content {
-            position: relative;
-            z-index: 3;
-            padding: 40px;
-            transform: translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; z-index: 3; padding: 40px;
+            transform: translateY(20px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .game-title {
-            font-family: var(--font-display);
-            font-size: clamp(24px, 4vw, 40px);
-            color: #FFF;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .game-desc {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 20px;
-            max-width: 400px;
+            font-family: var(--font-display); font-size: clamp(24px, 4vw, 40px);
+            color: #FFF; margin-bottom: 8px;
         }
 
         .game-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--accent); font-size: 14px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;
         }
 
-        /* Hover Effects */
         .game-item:hover {
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(227, 0, 27, 0.15);
             border-color: rgba(227, 0, 27, 0.3);
         }
+        .game-item:hover img { transform: scale(1.08); }
+        .game-item:hover .game-content { transform: translateY(0); }
 
-        .game-item:hover img {
-            transform: scale(1.08);
-        }
-
-        .game-item:hover .game-content {
-            transform: translateY(0);
-        }
-
-        .game-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 4;
-            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.1), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-
-        .game-item:hover::after {
-            opacity: 1;
-        }
-
-        /* --- CONTACT PAGE --- */
+        /* --- PAGE 3: /contac (LIÊN HỆ) --- */
         .contact-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: calc(100vh - 100px);
             text-align: center;
-            padding: 40px 0;
-        }
-
-        .selected-game-hero {
-            margin-bottom: 50px;
+            max-width: 600px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            animation: revealUp 0.8s ease forwards;
         }
 
         .selected-game-img-wrapper {
-            width: 180px;
-            height: 180px;
-            border-radius: 40px;
-            overflow: hidden;
-            margin-bottom: 24px;
+            width: 160px; height: 160px; border-radius: 36px;
+            overflow: hidden; margin-bottom: 30px;
             box-shadow: 0 20px 50px rgba(227, 0, 27, 0.2);
             border: 1px solid rgba(255,255,255,0.1);
             position: relative;
+            display: none;
+            animation: revealUp 0.6s ease forwards;
         }
 
-        .selected-game-img-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent, rgba(227,0,27,0.4));
-            z-index: 1;
-            opacity: 0.5;
-        }
-
-        .selected-game-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .selected-game-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
 
         .contact-title {
-            font-family: var(--font-display);
-            font-size: clamp(40px, 8vw, 80px);
-            font-weight: 700;
-            line-height: 1;
-            letter-spacing: -0.03em;
-            margin-bottom: 16px;
+            font-family: var(--font-display); font-size: clamp(40px, 8vw, 70px);
+            font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: 16px;
+            animation: revealUp 0.6s ease forwards;
         }
 
-        .contact-title span {
-            color: var(--accent);
-        }
+        .contact-title span { color: var(--accent); }
 
         .contact-subtitle {
-            color: var(--text-muted);
-            font-size: 16px;
-            max-width: 400px;
-            margin: 0 auto 40px;
+            color: var(--text-muted); font-size: 16px; max-width: 400px;
+            margin: 0 auto 50px; line-height: 1.6;
+            animation: revealUp 0.6s 0.1s ease forwards; opacity: 0;
         }
 
-        /* --- CONTACT BUTTONS --- */
         .contact-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            width: 100%;
-            max-width: 400px;
-            animation: revealUp 0.8s 0.2s ease forwards;
-            opacity: 0;
+            display: flex; flex-direction: column; gap: 16px;
+            width: 100%; max-width: 400px;
+            animation: revealUp 0.6s 0.2s ease forwards; opacity: 0;
         }
 
         .btn-contact {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 24px 32px;
-            border-radius: 20px;
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 18px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 24px 32px; border-radius: 20px; text-decoration: none;
+            color: var(--text); font-weight: 600; font-size: 18px;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .btn-contact svg {
-            width: 28px;
-            height: 28px;
-            transition: transform 0.3s;
-        }
+        .btn-contact svg { width: 28px; height: 28px; transition: transform 0.3s; }
 
         .btn-contact:hover {
-            background: rgba(255,255,255,0.08);
-            transform: translateY(-2px);
+            background: rgba(255,255,255,0.08); transform: translateY(-2px);
             border-color: rgba(255,255,255,0.2);
         }
-
-        .btn-contact:hover svg {
-            transform: scale(1.1) rotate(-5deg);
-        }
+        .btn-contact:hover svg { transform: scale(1.1) rotate(-5deg); }
 
         .btn-contact.discord {
             background: linear-gradient(135deg, rgba(227,0,27,0.1), rgba(0,0,0,0));
             border-color: rgba(227,0,27,0.3);
         }
-
         .btn-contact.discord:hover {
             background: linear-gradient(135deg, rgba(227,0,27,0.2), rgba(0,0,0,0.2));
-            box-shadow: 0 10px 30px rgba(227,0,27,0.15);
-            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(227,0,27,0.15); border-color: var(--accent);
         }
-
-        .btn-contact.tiktok {
-            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0));
-        }
-
-        .btn-back {
-            margin-top: 40px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
-            animation: revealUp 0.8s 0.4s ease forwards;
-            opacity: 0;
-        }
-
-        .btn-back:hover {
-            color: var(--text);
-        }
-
-        /* --- SCROLL REVEAL ANIMATION --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .btn-contact.tiktok { background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0)); }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
-            .game-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .game-grid { grid-template-columns: 1fr; gap: 20px; }
+            .game-item:nth-child(1), .game-item:nth-child(2), .game-item:nth-child(3) {
+                grid-column: span 1; aspect-ratio: 4/3;
             }
-            .game-item:nth-child(1),
-            .game-item:nth-child(2),
-            .game-item:nth-child(3) {
-                grid-column: span 1;
-                aspect-ratio: 4/3;
-            }
-            nav { padding: 16px 20px; }
-            .hero { padding: 60px 0 40px; }
             .game-content { padding: 24px; }
             .game-title { font-size: 28px; }
+            .page { padding: 40px 20px; }
+            .home-cta-group { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto 60px; }
+            .btn-cta { width: 100%; }
         }
     </style>
 </head>
@@ -511,85 +378,85 @@
 
     <div class="ambient-light"></div>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <div class="logo">APPLE<span>ID</span></div>
-        <div class="nav-links">
-            <a href="#" onclick="goHome(); return false;">Trang chủ</a>
-        </div>
-    </nav>
-
-    <!-- PAGE: HOME -->
-    <div id="page-home" class="page active">
+    <!-- ========================================== -->
+    <!-- TRANG 1: /home                             -->
+    <!-- ========================================== -->
+    <div id="page-home" class="page">
         <div class="container">
-            <section class="hero">
-                <div class="hero-tagline">PREMIUM GAME ACCESS</div>
-                <h1>APPLE ID</h1>
-                <p>Trải nghiệm tựa game đỉnh cao không giới hạn vùng lãnh thổ. Dịch vụ cho mượn Apple ID tốc độ, bảo mật và chuyên nghiệp nhất.</p>
-                <a href="#showcase" class="btn-primary">Khám phá ngay</a>
-            </section>
-
-            <section id="showcase" class="showcase">
-                <div class="section-header reveal">
-                    <h2>GAME TRUNG QUỐC</h2>
-                </div>
+            <div class="home-hero">
+                <div class="home-tagline">PREMIUM APPLE ID SERVICE</div>
+                <h1 class="home-title">APPLE ID</h1>
+                <p class="home-desc">Trải nghiệm tựa game đỉnh cao không giới hạn vùng lãnh thổ. Dịch vụ cho mượn Apple ID tốc độ, bảo mật và chuyên nghiệp nhất dành riêng cho bạn. Kết nối đam mê, phá vỡ mọi rào cản.</p>
                 
-                <div class="game-grid">
-                    <!-- Valorant -->
-                    <a href="#" onclick="goToContact('valorant', 'VALORANT MOBILE'); return false;" class="game-item reveal" onmousemove="handleTilt(event)">
-                        <img src="valorant.jpg" alt="Valorant">
-                        <div class="game-overlay"></div>
-                        <div class="game-content">
-                            <h3 class="game-title">Valorant Mobile</h3>
-                            <p class="game-desc">Tựa game FPS chiến thuật đình đám đến từ Riot Games, giờ đây đã có mặt trên nền tảng di động.</p>
-                            <div class="game-action">Tải ngay <span>→</span></div>
-                        </div>
-                    </a>
-
-                    <!-- Naruto -->
-                    <a href="#" onclick="goToContact('naruto', 'NARUTO MOBILE'); return false;" class="game-item reveal" onmousemove="handleTilt(event)">
-                        <img src="naruto.jpg" alt="Naruto">
-                        <div class="game-overlay"></div>
-                        <div class="game-content">
-                            <h3 class="game-title">Naruto Mobile</h3>
-                            <p class="game-desc">Nhập vai ninja, tái hiện những trận chiến kinh điển trong thế giới 火影忍者.</p>
-                            <div class="game-action">Tải ngay <span>→</span></div>
-                        </div>
-                    </a>
-
-                    <!-- Luffy -->
-                    <a href="#" onclick="goToContact('luffy', 'ONE PIECE'); return false;" class="game-item reveal" onmousemove="handleTilt(event)">
-                        <img src="luffy.jpg" alt="One Piece">
-                        <div class="game-overlay"></div>
-                        <div class="game-content">
-                            <h3 class="game-title">One Piece: Hành Trình Tân Thế Giới</h3>
-                            <p class="game-desc">Cùng băng Mũ Rơm dong buồm ra khơi, chinh phục hải trình vĩ đại 航海王热血航线.</p>
-                            <div class="game-action">Tải ngay <span>→</span></div>
-                        </div>
-                    </a>
+                <!-- 2 NÚT CTA -->
+                <div class="home-cta-group">
+                    <a href="#" onclick="goToGame(); return false;" class="btn-cta primary">KHÁM PHÁ GAME</a>
+                    <a href="#" onclick="goToContactDirect(); return false;" class="btn-cta secondary">CONTACT</a>
                 </div>
-            </section>
+
+                <div class="decor-circle"></div>
+            </div>
         </div>
     </div>
 
-    <!-- PAGE: CONTACT -->
+    <!-- ========================================== -->
+    <!-- TRANG 2: /game                            -->
+    <!-- ========================================== -->
+    <div id="page-game" class="page">
+        <div class="container">
+            <div class="game-page-header">
+                <h1>GAME TRUNG QUỐC</h1>
+                <p>Chọn tựa game bạn muốn trải nghiệm</p>
+            </div>
+            
+            <div class="game-grid">
+                <!-- Valorant -->
+                <a href="#" onclick="goToContact('valorant', 'VALORANT MOBILE'); return false;" class="game-item">
+                    <img src="valorant.jpg" alt="Valorant">
+                    <div class="game-overlay"></div>
+                    <div class="game-content">
+                        <h3 class="game-title">Valorant Mobile</h3>
+                        <div class="game-action">Chọn game này <span>→</span></div>
+                    </div>
+                </a>
+
+                <!-- Naruto -->
+                <a href="#" onclick="goToContact('naruto', 'NARUTO MOBILE'); return false;" class="game-item">
+                    <img src="naruto.jpg" alt="Naruto">
+                    <div class="game-overlay"></div>
+                    <div class="game-content">
+                        <h3 class="game-title">Naruto Mobile</h3>
+                        <div class="game-action">Chọn game này <span>→</span></div>
+                    </div>
+                </a>
+
+                <!-- Luffy -->
+                <a href="#" onclick="goToContact('luffy', 'ONE PIECE'); return false;" class="game-item">
+                    <img src="luffy.jpg" alt="One Piece">
+                    <div class="game-overlay"></div>
+                    <div class="game-content">
+                        <h3 class="game-title">One Piece: Hành Trình Tân Thế Giới</h3>
+                        <div class="game-action">Chọn game này <span>→</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TRANG 3: /contac                           -->
+    <!-- ========================================== -->
     <div id="page-contact" class="page">
         <div class="container">
             <div class="contact-wrapper">
                 
-                <div class="selected-game-hero" id="selected-hero" style="display: none;">
-                    <div class="selected-game-img-wrapper">
-                        <img id="contact-img" src="" alt="Game">
-                    </div>
-                    <h1 class="contact-title" id="contact-name">GAME NAME</h1>
+                <!-- Ảnh game đã chọn (ẩn nếu chưa chọn) -->
+                <div class="selected-game-img-wrapper" id="selected-img-wrapper">
+                    <img id="contact-img" src="" alt="Game">
                 </div>
 
-                <div id="no-game-selected" class="selected-game-hero">
-                    <h1 class="contact-title">CONTACT <span>US</span></h1>
-                    <p class="contact-subtitle">Bạn chưa chọn game nào. Đừng lo, hãy liên hệ trực tiếp để được tư vấn ngay hôm nay.</p>
-                </div>
-
-                <p class="contact-subtitle" id="contact-desc">Bấm vào nút bên dưới để nhận hỗ trợ tải game và cấp Apple ID ngay lập tức.</p>
+                <h1 class="contact-title" id="contact-title">CONTACT <span>US</span></h1>
+                <p class="contact-subtitle" id="contact-desc">Bạn cần hỗ trợ tải game hoặc nhận Apple ID? Hãy liên hệ ngay qua các nền tảng dưới đây.</p>
 
                 <div class="contact-buttons">
                     <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn-contact discord">
@@ -602,112 +469,96 @@
                         <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
                     </a>
                 </div>
-
-                <a href="#" onclick="goHome(); return false;" class="btn-back">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    Quay lại trang chủ
-                </a>
             </div>
         </div>
     </div>
 
     <script>
-        // --- 1. ROUTING & PAGE TRANSITION ---
+        // --- HÀM ĐIỀU HƯỚNG CORE ---
         function renderRoute() {
             const path = window.location.pathname;
             const hash = window.location.hash;
-            const pageHome = document.getElementById('page-home');
-            const pageContact = document.getElementById('page-contact');
+            
+            const pages = {
+                home: document.getElementById('page-home'),
+                game: document.getElementById('page-game'),
+                contact: document.getElementById('page-contact')
+            };
 
-            // Xóa class active cũ
-            pageHome.classList.remove('active');
-            pageContact.classList.remove('active');
+            // Ẩn tất cả các trang
+            Object.values(pages).forEach(p => p.classList.remove('active'));
 
-            if (path.includes('/contac') || hash === '#contac') {
-                pageContact.classList.add('active');
-                window.scrollTo(0, 0); // Đưa lên đầu trang
-                
-                // Xử lý hiển thị thông tin game
+            // Xác định route hiện tại (ưu tiên hash, fallback về path)
+            let route = 'home'; // Mặc định
+            if (hash === '#game' || path.includes('/game')) route = 'game';
+            else if (hash === '#contac' || path.includes('/contac')) route = 'contact';
+
+            // Hiển thị trang tương ứng
+            pages[route].classList.add('active');
+            window.scrollTo(0, 0); // Cuộn lên đầu
+
+            // --- XỬ LÝ RIÊNG CHO TRANG CONTACT ---
+            if (route === 'contact') {
                 const savedGame = sessionStorage.getItem('selectedGame');
-                const heroWrapper = document.getElementById('selected-hero');
-                const noGameWrapper = document.getElementById('no-game-selected');
+                const imgWrapper = document.getElementById('selected-img-wrapper');
+                const title = document.getElementById('contact-title');
+                const desc = document.getElementById('contact-desc');
 
                 if (savedGame) {
                     const game = JSON.parse(savedGame);
                     document.getElementById('contact-img').src = game.img;
-                    document.getElementById('contact-name').innerText = game.name;
-                    heroWrapper.style.display = 'flex';
-                    noGameWrapper.style.display = 'none';
+                    imgWrapper.style.display = 'block';
+                    title.innerHTML = `GET <span>${game.name}</span>`;
+                    desc.innerText = `Bạn đã chọn ${game.name}. Bấm vào Discord hoặc TikTok bên dưới để nhận hỗ trợ ngay.`;
                 } else {
-                    heroWrapper.style.display = 'none';
-                    noGameWrapper.style.display = 'flex';
+                    // Nếu không có game nào được chọn
+                    imgWrapper.style.display = 'none';
+                    title.innerHTML = `CONTACT <span>US</span>`;
+                    desc.innerText = "Bạn cần hỗ trợ tải game hoặc nhận Apple ID? Hãy liên hệ ngay qua các nền tảng dưới đây.";
                 }
-            } else {
-                pageHome.classList.add('active');
-                // Không cần scroll to top khi về home vì đã dùng smooth scroll cho CTA
             }
         }
 
+        // --- HÀM ĐIỀU HƯỚNG TỪ /home SANG /game ---
+        function goToGame() {
+            history.pushState({ page: 'game' }, '', '/game');
+            renderRoute();
+        }
+
+        // --- HÀM ĐIỀU HƯỚNG TỪ /home SANG /contac (KHÔNG CÓ GAME) ---
+        function goToContactDirect() {
+            sessionStorage.removeItem('selectedGame'); // Xóa game cũ nếu có
+            history.pushState({ page: 'contact' }, '', '/contac');
+            renderRoute();
+        }
+
+        // --- HÀM CHUYỂN SANG CONTACT TỪ TRANG GAME ---
         function goToContact(gameId, gameName) {
             const gameData = {
                 img: `${gameId}.jpg`,
                 name: gameName
             };
             sessionStorage.setItem('selectedGame', JSON.stringify(gameData));
+            
             history.pushState({ page: 'contact' }, '', '/contac');
             renderRoute();
         }
 
-        function goHome() {
-            history.pushState({ page: 'home' }, '', '/');
-            renderRoute();
-        }
-
+        // --- LẮNG NGHE SỰ KIỆN ---
         window.addEventListener('popstate', renderRoute);
 
-        // Khởi chạy khi tải trang
+        // --- KHỞI CHẠY LẦN ĐẦU ---
         document.addEventListener('DOMContentLoaded', () => {
-            // Xử lý lỗi 404 trên Github Pages (Fallback về hash nếu bị lỗi path)
-            if (window.location.pathname.includes('/contac') && window.location.search === '' && !window.location.hash) {
-                // Nếu truy cập trực tiếp /contac mà không có hash, ta vẫn cho render
+            // Xử lý fallback: Nếu truy cập trực tiếp vào /game hoặc /contac mà không qua index
+            const path = window.location.pathname;
+            if (path.includes('/game') && !window.location.hash) {
+                history.replaceState(null, '', '/#game');
+            } else if (path.includes('/contac') && !window.location.hash) {
+                history.replaceState(null, '', '/#contac');
             }
+
             renderRoute();
-            initScrollReveal();
         });
-
-        // --- 2. SCROLL REVEAL ANIMATION ---
-        function initScrollReveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            
-            const revealOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            };
-
-            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                });
-            }, revealOptions);
-
-            reveals.forEach(reveal => {
-                revealOnScroll.observe(reveal);
-            });
-        }
-
-        // --- 3. MICRO-INTERACTION: TILT EFFECT & MOUSE LIGHTING ---
-        function handleTilt(e) {
-            const card = e.currentTarget;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Cập nhật biến CSS cho hiệu ứng ánh sáng chuột
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        }
     </script>
 </body>
 </html>
