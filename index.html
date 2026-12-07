@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apple ID Premium</title>
+    
+    <!-- SEO Meta -->
+    <title>Apple ID Premium - Cho mượn Apple ID tải game Trung Quốc</title>
+    <meta name="description" content="Dịch vụ cho mượn Apple ID miễn phí để tải game Trung Quốc: Valorant Mobile, Naruto Mobile, One Piece. Nhanh chóng, bảo mật.">
+    <meta name="keywords" content="apple id, thuê apple id, tải game trung quốc, valorant mobile, naruto mobile, one piece">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Apple ID Premium - Dịch vụ cho mượn Apple ID">
+    <meta property="og:description" content="Tải game Trung Quốc miễn phí với Apple ID cho mượn.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="valorant.jpg">
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -18,12 +29,15 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html { scroll-behavior: smooth; }
+
         body {
             background: var(--bg);
             color: var(--text);
             font-family: var(--font);
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
         /* Lớp phủ ánh sáng mờ phía sau */
@@ -72,6 +86,10 @@
             letter-spacing: -0.04em;
             line-height: 1;
             margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 0%, #86868b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .home-desc {
@@ -86,6 +104,8 @@
         .home-actions {
             display: flex;
             gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         /* Nút bấm phong cách Apple */
@@ -98,6 +118,9 @@
             transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             cursor: pointer;
             border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-primary {
@@ -151,7 +174,7 @@
             gap: 24px;
         }
 
-        /* Card thiết kế bo góc mềm, ảnh tràn viền, chữ đè lên dưới */
+        /* Card thiết kế bo góc mềm, ảnh tràn viền */
         .game-card {
             position: relative;
             aspect-ratio: 3/4;
@@ -175,12 +198,26 @@
             transition: transform 0.6s ease;
         }
 
+        /* Placeholder khi ảnh lỗi */
+        .game-card .img-fallback {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         /* Gradient đen để nổi bật chữ */
         .game-card::after {
             content: '';
             position: absolute;
             inset: 0;
             background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+            z-index: 1;
         }
 
         .game-card-content {
@@ -234,7 +271,6 @@
             box-shadow: 0 30px 60px rgba(0,0,0,0.5);
         }
 
-        /* Ảnh game đã chọn (bên trái) */
         .contact-img-area {
             width: 200px;
             height: 200px;
@@ -246,26 +282,27 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
         .contact-img-area img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: none; /* Ẩn mặc định */
+            display: none;
         }
 
         .contact-img-area img.active {
             display: block;
         }
 
-        /* Icon mặc định nếu không có game */
         .contact-icon-default {
             font-size: 60px;
             color: #333;
+            width: 60px;
+            height: 60px;
         }
 
-        /* Nội dung bên phải */
         .contact-info {
             flex: 1;
             text-align: left;
@@ -286,7 +323,6 @@
             font-weight: 300;
         }
 
-        /* Nút liên hệ */
         .contact-buttons {
             display: flex;
             flex-direction: column;
@@ -311,6 +347,7 @@
         .btn-social svg {
             width: 24px;
             height: 24px;
+            flex-shrink: 0;
         }
 
         .btn-social:hover {
@@ -328,7 +365,7 @@
             background: rgba(255, 255, 255, 0.1);
         }
 
-        /* --- NÚT QUAY LẠI (Tinh tế) --- */
+        /* --- NÚT QUAY LẠI --- */
         .nav-back {
             position: absolute;
             top: 32px;
@@ -341,10 +378,36 @@
             gap: 8px;
             transition: color 0.3s;
             z-index: 10;
+            padding: 8px 12px;
+            border-radius: 8px;
         }
 
         .nav-back:hover {
             color: var(--text);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* --- 404 PAGE --- */
+        .page-404 {
+            display: none;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+        .page-404.active { display: flex; }
+        .page-404 h1 {
+            font-size: 120px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+        .page-404 p {
+            color: var(--muted);
+            margin-bottom: 32px;
+            font-size: 18px;
         }
 
         /* --- RESPONSIVE --- */
@@ -377,6 +440,19 @@
             .btn {
                 width: 100%;
             }
+            .nav-back {
+                top: 16px;
+                left: 16px;
+            }
+            .contact-title { font-size: 36px; }
+        }
+
+        /* --- REDUCED MOTION --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -389,15 +465,15 @@
             <h1 class="home-title">Apple ID</h1>
             <p class="home-desc">Dịch vụ cho mượn Apple ID để tải game Trung Quốc. Nhanh chóng, bảo mật và hoàn toàn miễn phí rủi ro.</p>
             <div class="home-actions">
-                <a href="#" onclick="goToGame(); return false;" class="btn btn-primary">Khám phá Game</a>
-                <a href="#" onclick="goToContactDirect(); return false;" class="btn btn-secondary">Contact</a>
+                <a href="#game" onclick="goToGame(); return false;" class="btn btn-primary">Khám phá Game</a>
+                <a href="#contact" onclick="goToContactDirect(); return false;" class="btn btn-secondary">Contact</a>
             </div>
         </div>
     </div>
 
     <!-- ================= TRANG GAME ================= -->
     <div id="page-game" class="page">
-        <a href="#" onclick="goHome(); return false;" class="nav-back">
+        <a href="#home" onclick="goHome(); return false;" class="nav-back">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
             Trang chủ
         </a>
@@ -408,24 +484,27 @@
             </div>
             <div class="game-grid">
                 <!-- Valorant -->
-                <a href="#" onclick="goToContact('valorant', 'Valorant Mobile'); return false;" class="game-card">
-                    <img src="valorant.jpg" alt="Valorant Mobile">
+                <a href="#contact" onclick="goToContact('valorant', 'Valorant Mobile'); return false;" class="game-card">
+                    <img src="valorant.jpg" alt="Valorant Mobile" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback">VAL</div>
                     <div class="game-card-content">
                         <h3>Valorant Mobile</h3>
                         <p>FPS chiến thuật</p>
                     </div>
                 </a>
                 <!-- Naruto -->
-                <a href="#" onclick="goToContact('naruto', 'Naruto Mobile'); return false;" class="game-card">
-                    <img src="naruto.jpg" alt="Naruto Mobile">
+                <a href="#contact" onclick="goToContact('naruto', 'Naruto Mobile'); return false;" class="game-card">
+                    <img src="naruto.jpg" alt="Naruto Mobile" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback">NAR</div>
                     <div class="game-card-content">
                         <h3>Naruto Mobile</h3>
                         <p>Ninja huyền thoại</p>
                     </div>
                 </a>
                 <!-- Luffy -->
-                <a href="#" onclick="goToContact('luffy', 'One Piece'); return false;" class="game-card">
-                    <img src="luffy.jpg" alt="One Piece">
+                <a href="#contact" onclick="goToContact('luffy', 'One Piece'); return false;" class="game-card">
+                    <img src="luffy.jpg" alt="One Piece" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback">OP</div>
                     <div class="game-card-content">
                         <h3>One Piece</h3>
                         <p>Hải tặc vĩ đại</p>
@@ -437,31 +516,27 @@
 
     <!-- ================= TRANG CONTACT ================= -->
     <div id="page-contact" class="page">
-        <a href="#" onclick="goHome(); return false;" class="nav-back">
+        <a href="#home" onclick="goHome(); return false;" class="nav-back">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
             Trang chủ
         </a>
         <div class="container contact-layout">
             <div class="contact-box">
-                <!-- Ảnh bên trái -->
                 <div class="contact-img-area">
-                    <!-- Ảnh game (ẩn mặc định) -->
-                    <img id="selected-game-img" src="" alt="Game">
-                    <!-- Icon mặc định (hiện khi chưa có game) -->
+                    <img id="selected-game-img" src="" alt="Game đã chọn" onerror="this.classList.remove('active'); document.getElementById('default-icon').style.display='block';">
                     <svg id="default-icon" class="contact-icon-default" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
                 </div>
 
-                <!-- Nội dung bên phải -->
                 <div class="contact-info">
                     <h1 class="contact-title">Contact Us</h1>
                     <p class="contact-subtitle" id="contact-subtitle">Liên hệ ngay để nhận Apple ID và bắt đầu tải game.</p>
                     
                     <div class="contact-buttons">
-                        <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn-social discord">
+                        <a href="https://discord.com/users/376774689961279499" target="_blank" rel="noopener noreferrer" class="btn-social discord">
                             <svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
                             Discord
                         </a>
-                        <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn-social tiktok">
+                        <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" rel="noopener noreferrer" class="btn-social tiktok">
                             <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
                             TikTok
                         </a>
@@ -471,80 +546,123 @@
         </div>
     </div>
 
+    <!-- ================= TRANG 404 ================= -->
+    <div id="page-404" class="page page-404">
+        <div>
+            <h1>404</h1>
+            <p>Trang bạn tìm không tồn tại.</p>
+            <a href="#home" onclick="goHome(); return false;" class="btn btn-primary">Về trang chủ</a>
+        </div>
+    </div>
+
     <script>
+        // Định nghĩa routes hợp lệ
+        const ROUTES = {
+            home: { id: 'page-home', hash: '#home' },
+            game: { id: 'page-game', hash: '#game' },
+            contact: { id: 'page-contact', hash: '#contact' }
+        };
+
+        // Lấy route từ hash (ưu tiên) - bỏ dấu # 
+        function getRouteFromHash() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            if (hash === 'game') return 'game';
+            if (hash === 'contact' || hash === 'contac') return 'contact';
+            if (hash === '' || hash === 'home') return 'home';
+            return '404';
+        }
+
         function renderRoute() {
-            const path = window.location.pathname;
-            const hash = window.location.hash;
-            
-            const pages = {
-                home: document.getElementById('page-home'),
-                game: document.getElementById('page-game'),
-                contact: document.getElementById('page-contact')
-            };
+            const route = getRouteFromHash();
 
-            Object.values(pages).forEach(p => p.classList.remove('active'));
+            // Ẩn tất cả các page
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
-            let route = 'home';
-            if (hash === '#game' || path.includes('/game')) route = 'game';
-            else if (hash === '#contac' || path.includes('/contac')) route = 'contact';
+            if (route === '404') {
+                document.getElementById('page-404').classList.add('active');
+            } else {
+                const pageEl = document.getElementById(ROUTES[route].id);
+                if (pageEl) pageEl.classList.add('active');
+            }
 
-            pages[route].classList.add('active');
+            // Scroll lên đầu
             window.scrollTo(0, 0);
 
+            // Xử lý riêng cho trang contact
             if (route === 'contact') {
-                const savedGame = sessionStorage.getItem('selectedGame');
-                const imgEl = document.getElementById('selected-game-img');
-                const defaultIcon = document.getElementById('default-icon');
-                const subtitle = document.getElementById('contact-subtitle');
-
-                if (savedGame) {
-                    const game = JSON.parse(savedGame);
-                    imgEl.src = game.img;
-                    imgEl.classList.add('active');
-                    defaultIcon.style.display = 'none';
-                    subtitle.innerText = `Bạn đã chọn ${game.name}. Kết nối với chúng tôi để nhận tài khoản.`;
-                } else {
-                    imgEl.classList.remove('active');
-                    defaultIcon.style.display = 'block';
-                    subtitle.innerText = 'Liên hệ ngay để nhận Apple ID và bắt đầu tải game.';
-                }
+                renderContactContent();
             }
         }
 
-        function goHome() {
-            history.pushState({ page: 'home' }, '', '/');
-            renderRoute();
+        function renderContactContent() {
+            const imgEl = document.getElementById('selected-game-img');
+            const defaultIcon = document.getElementById('default-icon');
+            const subtitle = document.getElementById('contact-subtitle');
+            const savedGame = sessionStorage.getItem('selectedGame');
+
+            if (savedGame) {
+                try {
+                    const game = JSON.parse(savedGame);
+                    if (game && game.img && game.name) {
+                        imgEl.src = game.img;
+                        imgEl.alt = game.name;
+                        imgEl.classList.add('active');
+                        defaultIcon.style.display = 'none';
+                        subtitle.innerText = `Bạn đã chọn ${game.name}. Kết nối với chúng tôi để nhận tài khoản.`;
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('Invalid game data:', e);
+                }
+            }
+
+            // Fallback: không có game
+            imgEl.classList.remove('active');
+            imgEl.removeAttribute('src');
+            defaultIcon.style.display = 'block';
+            subtitle.innerText = 'Liên hệ ngay để nhận Apple ID và bắt đầu tải game.';
         }
 
-        function goToGame() {
-            history.pushState({ page: 'game' }, '', '/game');
-            renderRoute();
+        // Điều hướng dùng hash (đơn giản, không cần server rewrite)
+        function navigate(route) {
+            const targetHash = ROUTES[route] ? ROUTES[route].hash : '#home';
+            if (window.location.hash !== targetHash) {
+                window.location.hash = targetHash;
+            } else {
+                renderRoute();
+            }
         }
+
+        function goHome() { navigate('home'); }
+        function goToGame() { navigate('game'); }
 
         function goToContactDirect() {
             sessionStorage.removeItem('selectedGame');
-            history.pushState({ page: 'contact' }, '', '/contac');
-            renderRoute();
+            navigate('contact');
         }
 
         function goToContact(gameId, gameName) {
-            const gameData = {
+            // Danh sách ảnh hợp lệ để tránh path traversal
+            const validGames = ['valorant', 'naruto', 'luffy'];
+            if (!validGames.includes(gameId)) {
+                console.warn('Invalid game ID');
+                return;
+            }
+            sessionStorage.setItem('selectedGame', JSON.stringify({
                 img: `${gameId}.jpg`,
                 name: gameName
-            };
-            sessionStorage.setItem('selectedGame', JSON.stringify(gameData));
-            history.pushState({ page: 'contact' }, '', '/contac');
-            renderRoute();
+            }));
+            navigate('contact');
         }
 
-        window.addEventListener('popstate', renderRoute);
+        // Lắng nghe hashchange (bao gồm cả back/forward button)
+        window.addEventListener('hashchange', renderRoute);
 
+        // Khởi tạo
         document.addEventListener('DOMContentLoaded', () => {
-            const path = window.location.pathname;
-            if (path.includes('/game') && !window.location.hash) {
-                history.replaceState(null, '', '/#game');
-            } else if (path.includes('/contac') && !window.location.hash) {
-                history.replaceState(null, '', '/#contac');
+            // Nếu không có hash thì set mặc định #home
+            if (!window.location.hash) {
+                history.replaceState(null, '', '#home');
             }
             renderRoute();
         });
