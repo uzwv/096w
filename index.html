@@ -4,12 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO Meta -->
     <title>Apple ID Premium - Cho mượn Apple ID tải game Trung Quốc</title>
     <meta name="description" content="Dịch vụ cho mượn Apple ID miễn phí để tải game Trung Quốc: Valorant Mobile, Naruto Mobile, One Piece. Nhanh chóng, bảo mật.">
     <meta name="keywords" content="apple id, thuê apple id, tải game trung quốc, valorant mobile, naruto mobile, one piece">
-    
-    <!-- Open Graph -->
     <meta property="og:title" content="Apple ID Premium - Dịch vụ cho mượn Apple ID">
     <meta property="og:description" content="Tải game Trung Quốc miễn phí với Apple ID cho mượn.">
     <meta property="og:type" content="website">
@@ -40,7 +37,6 @@
             min-height: 100vh;
         }
 
-        /* Lớp phủ ánh sáng mờ phía sau */
         .glow {
             position: fixed;
             top: -30%; left: 50%; transform: translateX(-50%);
@@ -50,7 +46,6 @@
             z-index: -1;
         }
 
-        /* --- HỆ THỐNG TRANG --- */
         .page { display: none; opacity: 0; min-height: 100vh; }
         .page.active {
             display: flex;
@@ -108,7 +103,6 @@
             justify-content: center;
         }
 
-        /* Nút bấm phong cách Apple */
         .btn {
             padding: 16px 32px;
             border-radius: 100px;
@@ -152,7 +146,7 @@
 
         .game-header {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 48px;
         }
 
         .game-header h1 {
@@ -168,17 +162,20 @@
             font-weight: 300;
         }
 
+        /* === GRID: ảnh nhỏ lại === */
         .game-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+            gap: 20px;
+            max-width: 720px;      /* Thu hẹp cả khu vực grid */
+            margin: 0 auto;        /* Căn giữa */
         }
 
-        /* Card thiết kế bo góc mềm, ảnh tràn viền */
+        /* === CARD: nhỏ & vuông hơn === */
         .game-card {
             position: relative;
-            aspect-ratio: 3/4;
-            border-radius: 24px;
+            aspect-ratio: 1/1;     /* Trước là 3/4 → giờ vuông gọn */
+            border-radius: 18px;
             overflow: hidden;
             text-decoration: none;
             display: flex;
@@ -186,7 +183,7 @@
             justify-content: flex-end;
             background: var(--surface);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
         }
 
         .game-card img {
@@ -198,7 +195,6 @@
             transition: transform 0.6s ease;
         }
 
-        /* Placeholder khi ảnh lỗi */
         .game-card .img-fallback {
             position: absolute;
             inset: 0;
@@ -206,12 +202,11 @@
             display: none;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
+            font-size: 32px;
             color: var(--accent);
             font-weight: 700;
         }
 
-        /* Gradient đen để nổi bật chữ */
         .game-card::after {
             content: '';
             position: absolute;
@@ -220,28 +215,30 @@
             z-index: 1;
         }
 
+        /* === CHỮ NHỎ LẠI === */
         .game-card-content {
             position: relative;
             z-index: 2;
-            padding: 32px;
+            padding: 16px;
         }
 
         .game-card-content h3 {
-            font-size: 28px;
+            font-size: 17px;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             color: #fff;
+            line-height: 1.2;
         }
 
         .game-card-content p {
-            font-size: 14px;
+            font-size: 12px;
             color: rgba(255,255,255,0.7);
             font-weight: 400;
         }
 
         .game-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(227, 0, 27, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(227, 0, 27, 0.2);
         }
 
         .game-card:hover img {
@@ -260,21 +257,22 @@
         .contact-box {
             background: var(--surface);
             border-radius: 32px;
-            padding: 60px;
+            padding: 48px;
             width: 100%;
-            max-width: 800px;
+            max-width: 720px;
             display: flex;
             flex-direction: row;
-            gap: 60px;
+            gap: 40px;
             align-items: center;
             border: 1px solid rgba(255,255,255,0.05);
             box-shadow: 0 30px 60px rgba(0,0,0,0.5);
         }
 
+        /* === ẢNH CONTACT: nhỏ lại === */
         .contact-img-area {
-            width: 200px;
-            height: 200px;
-            border-radius: 24px;
+            width: 140px;          /* Trước 200px → giờ 140px */
+            height: 140px;
+            border-radius: 20px;
             overflow: hidden;
             flex-shrink: 0;
             background: #000;
@@ -299,8 +297,8 @@
         .contact-icon-default {
             font-size: 60px;
             color: #333;
-            width: 60px;
-            height: 60px;
+            width: 44px;           /* Nhỏ hơn */
+            height: 44px;
         }
 
         .contact-info {
@@ -309,7 +307,7 @@
         }
 
         .contact-title {
-            font-size: 48px;
+            font-size: 40px;
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-bottom: 12px;
@@ -317,36 +315,36 @@
 
         .contact-subtitle {
             color: var(--muted);
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.6;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
             font-weight: 300;
         }
 
         .contact-buttons {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .btn-social {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 16px 24px;
-            border-radius: 16px;
+            padding: 14px 22px;
+            border-radius: 14px;
             text-decoration: none;
             color: var(--text);
             font-weight: 500;
-            font-size: 16px;
+            font-size: 15px;
             background: rgba(255,255,255,0.03);
             border: 1px solid rgba(255,255,255,0.08);
             transition: all 0.3s ease;
         }
 
         .btn-social svg {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             flex-shrink: 0;
         }
 
@@ -413,24 +411,21 @@
         /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
             .game-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .game-card {
-                aspect-ratio: 4/5;
+                grid-template-columns: repeat(2, 1fr);  /* 2 cột trên tablet */
+                max-width: 500px;
             }
             .contact-box {
                 flex-direction: column;
-                padding: 40px 24px;
-                gap: 32px;
+                padding: 36px 24px;
+                gap: 24px;
                 text-align: center;
             }
             .contact-info {
                 text-align: center;
             }
             .contact-img-area {
-                width: 160px;
-                height: 160px;
+                width: 120px;
+                height: 120px;
             }
             .home-actions {
                 flex-direction: column;
@@ -444,10 +439,16 @@
                 top: 16px;
                 left: 16px;
             }
-            .contact-title { font-size: 36px; }
+            .contact-title { font-size: 32px; }
         }
 
-        /* --- REDUCED MOTION --- */
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: 1fr;  /* 1 cột trên mobile nhỏ */
+                max-width: 320px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -556,14 +557,12 @@
     </div>
 
     <script>
-        // Định nghĩa routes hợp lệ
         const ROUTES = {
             home: { id: 'page-home', hash: '#home' },
             game: { id: 'page-game', hash: '#game' },
             contact: { id: 'page-contact', hash: '#contact' }
         };
 
-        // Lấy route từ hash (ưu tiên) - bỏ dấu # 
         function getRouteFromHash() {
             const hash = window.location.hash.replace('#', '').toLowerCase();
             if (hash === 'game') return 'game';
@@ -575,7 +574,6 @@
         function renderRoute() {
             const route = getRouteFromHash();
 
-            // Ẩn tất cả các page
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
             if (route === '404') {
@@ -585,10 +583,8 @@
                 if (pageEl) pageEl.classList.add('active');
             }
 
-            // Scroll lên đầu
             window.scrollTo(0, 0);
 
-            // Xử lý riêng cho trang contact
             if (route === 'contact') {
                 renderContactContent();
             }
@@ -616,14 +612,12 @@
                 }
             }
 
-            // Fallback: không có game
             imgEl.classList.remove('active');
             imgEl.removeAttribute('src');
             defaultIcon.style.display = 'block';
             subtitle.innerText = 'Liên hệ ngay để nhận Apple ID và bắt đầu tải game.';
         }
 
-        // Điều hướng dùng hash (đơn giản, không cần server rewrite)
         function navigate(route) {
             const targetHash = ROUTES[route] ? ROUTES[route].hash : '#home';
             if (window.location.hash !== targetHash) {
@@ -642,7 +636,6 @@
         }
 
         function goToContact(gameId, gameName) {
-            // Danh sách ảnh hợp lệ để tránh path traversal
             const validGames = ['valorant', 'naruto', 'luffy'];
             if (!validGames.includes(gameId)) {
                 console.warn('Invalid game ID');
@@ -655,12 +648,9 @@
             navigate('contact');
         }
 
-        // Lắng nghe hashchange (bao gồm cả back/forward button)
         window.addEventListener('hashchange', renderRoute);
 
-        // Khởi tạo
         document.addEventListener('DOMContentLoaded', () => {
-            // Nếu không có hash thì set mặc định #home
             if (!window.location.hash) {
                 history.replaceState(null, '', '#home');
             }
