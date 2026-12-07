@@ -128,7 +128,11 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .home-title span { color: var(--primary); -webkit-text-fill-color: var(--primary); }
-        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; margin-bottom: 40px; }
+        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; margin-bottom: 30px; }
+        
+        /* Wrapper để căn giữa thanh Radio */
+        .radio-wrapper { margin-bottom: 40px; display: flex; justify-content: center; }
+
         .home-actions { display: flex; gap: 16px; }
 
         /* --- TRANG GAME (BENTO BOX STYLE) --- */
@@ -257,6 +261,242 @@
             .nav-back { top: 16px; left: 16px; padding: 10px 16px; }
             .clock-widget { bottom: 16px; right: 16px; font-size: 12px; padding: 8px 12px; }
         }
+
+
+        /* ========================================================= */
+        /* ================= UIVERSE RADIO COMPONENT =============== */
+        /* ========================================================= */
+        
+        /* Đã đổi màu sang tông Xanh Lá (Emerald) để hợp với website */
+        .radio-inputs {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: 1rem;
+            /* Đổi nền thành màu tối để hợp với web */
+            background: linear-gradient(145deg, #101613, #16201b);
+            box-sizing: border-box;
+            /* Đổi bóng đổ sang màu tối */
+            box-shadow:
+                5px 5px 15px rgba(0, 0, 0, 0.6),
+                -5px -5px 15px rgba(52, 211, 153, 0.05);
+            padding: 0.5rem;
+            width: 320px;
+            font-size: 14px;
+            gap: 0.5rem;
+        }
+
+        .radio-inputs .radio {
+            flex: 1 1 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .radio-inputs .radio input {
+            display: none;
+        }
+
+        .radio-inputs .radio .name {
+            display: flex;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.7rem;
+            border: none;
+            padding: 0.7rem 0;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-family: inherit;
+            /* Nền tối cho từng ô */
+            background: linear-gradient(145deg, #101613, #0b100d);
+            box-shadow:
+                3px 3px 6px rgba(0, 0, 0, 0.4),
+                -3px -3px 6px rgba(255, 255, 255, 0.02);
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        .radio-inputs .radio input:checked + .name {
+            /* Màu khi được chọn: Xanh lá */
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+            color: #000;
+            font-weight: 700;
+            text-shadow: none;
+            box-shadow:
+                inset 2px 2px 5px rgba(0, 0, 0, 0.2),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.1),
+                3px 3px 8px rgba(52, 211, 153, 0.4);
+            transform: translateY(2px);
+        }
+
+        .radio-inputs .radio:hover .name {
+            background: linear-gradient(145deg, #16201b, #101613);
+            transform: translateY(-1px);
+            box-shadow:
+                4px 4px 8px rgba(0, 0, 0, 0.5),
+                -4px -4px 8px rgba(52, 211, 153, 0.1);
+        }
+
+        .radio-inputs .radio:hover input:checked + .name {
+            transform: translateY(1px);
+        }
+
+        .radio-inputs .radio input:checked + .name {
+            animation: select 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .radio-inputs .radio .name::before,
+        .radio-inputs .radio .name::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .radio-inputs .radio input:checked + .name::before,
+        .radio-inputs .radio input:checked + .name::after {
+            animation: particles 0.8s ease-out forwards;
+        }
+
+        .radio-inputs .radio .name::before {
+            background: #6ee7b7;
+            box-shadow: 0 0 6px #6ee7b7;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .radio-inputs .radio .name::after {
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .radio-inputs .radio .name::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(
+                circle at var(--x, 50%) var(--y, 50%),
+                rgba(52, 211, 153, 0.4) 0%,
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .radio-inputs .radio input:checked + .name::after {
+            opacity: 1;
+            animation: sparkle-bg 1s ease-out forwards;
+        }
+
+        .radio-inputs .radio input:checked + .name {
+            overflow: visible;
+        }
+
+        .radio-inputs .radio input:checked + .name::before {
+            box-shadow:
+                0 0 6px #6ee7b7,
+                10px -10px 0 #6ee7b7,
+                -10px -10px 0 #6ee7b7;
+            animation: multi-particles-top 0.8s ease-out forwards;
+        }
+
+        .radio-inputs .radio input:checked + .name::after {
+            box-shadow:
+                0 0 8px #34d399,
+                10px 10px 0 #34d399,
+                -10px 10px 0 #34d399;
+            animation: multi-particles-bottom 0.8s ease-out forwards;
+        }
+
+        @keyframes select {
+            0% { transform: scale(0.95) translateY(2px); }
+            50% { transform: scale(1.05) translateY(-1px); }
+            100% { transform: scale(1) translateY(2px); }
+        }
+
+        @keyframes multi-particles-top {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+            40% { opacity: 0.8; }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px) scale(0);
+                box-shadow: 0 0 6px transparent, 20px -20px 0 transparent, -20px -20px 0 transparent;
+            }
+        }
+
+        @keyframes multi-particles-bottom {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+            40% { opacity: 0.8; }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px) scale(0);
+                box-shadow: 0 0 8px transparent, 20px 20px 0 transparent, -20px 20px 0 transparent;
+            }
+        }
+
+        @keyframes sparkle-bg {
+            0% { opacity: 0; transform: scale(0.2); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        .radio-inputs .radio .name::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                circle at var(--x, 50%) var(--y, 50%),
+                rgba(255, 255, 255, 0.6) 0%,
+                transparent 50%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .radio-inputs .radio input:checked + .name::before {
+            animation: ripple 0.8s ease-out;
+        }
+
+        @keyframes ripple {
+            0% { opacity: 1; transform: scale(0.2); }
+            50% { opacity: 0.5; }
+            100% { opacity: 0; transform: scale(2.5); }
+        }
+
+        .radio-inputs .radio input:checked + .name {
+            position: relative;
+        }
+
+        .radio-inputs .radio input:checked + .name::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, rgba(52, 211, 153, 0.5), rgba(16, 185, 129, 0.5));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: border-glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes border-glow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Mobile nhỏ thì thu gọn thanh radio */
+        @media (max-width: 400px) {
+            .radio-inputs { width: 100%; max-width: 280px; font-size: 13px; }
+        }
     </style>
 </head>
 <body>
@@ -272,6 +512,25 @@
         <div class="container home-layout">
             <h1 class="home-title">Apple ID<br><span>Store</span></h1>
             <p class="home-desc">Dịch vụ cho mượn tài khoản tải game quốc tế nhanh chóng, an toàn và bảo mật tuyệt đối.</p>
+            
+            <!-- UIVERSE COMPONENT ĐÃ ĐƯỢC TÍCH HỢP -->
+            <div class="radio-wrapper">
+                <div class="radio-inputs">
+                  <label class="radio">
+                    <input checked="" name="radio" type="radio" />
+                    <span class="name">Home</span>
+                  </label>
+                  <label class="radio">
+                    <input name="radio" type="radio" />
+                    <span class="name">Game</span>
+                  </label>
+                  <label class="radio">
+                    <input name="radio" type="radio" />
+                    <span class="name">Contact</span>
+                  </label>
+                </div>
+            </div>
+
             <div class="home-actions">
                 <a href="#game" onclick="go('game'); return false;" class="btn btn-primary ripple-btn">Khám phá Game</a>
                 <a href="#contact" onclick="go('contact'); return false;" class="btn btn-secondary ripple-btn">Liên hệ</a>
@@ -338,12 +597,10 @@
         <div class="container contact-layout">
             <div class="contact-box">
                 
-                <!-- Ảnh đại diện AV.PNG -->
                 <div class="contact-avatar">
                     <img src="images/av.PNG" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=101613&color=34d399'">
                 </div>
 
-                <!-- Game đã chọn (nếu có) -->
                 <div class="selected-game-wrap">
                     <img id="c-img" src="" alt="" onerror="this.classList.remove('active')">
                     <span id="c-game-name">Hỗ trợ 24/7</span>
@@ -353,7 +610,6 @@
                 <p id="c-desc">Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.</p>
                 
                 <div class="social-links">
-                    <!-- Nút Discord -->
                     <a href="https://discord.gg/Pg2s4bxszY" target="_blank" rel="noopener noreferrer" class="social-btn discord ripple-btn">
                         <svg viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
                             <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14h0C130.76,53.6,124.54,29.86,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
@@ -370,6 +626,18 @@
     </div>
 
     <script>
+        // From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7
+        // MIT License, Copyright (c) 00Kubi (Kubi), 00Kubi (Kubi)
+        
+        // Lắng nghe sự kiện click vào thanh Radio để chuyển trang
+        document.querySelectorAll('.radio-inputs .radio').forEach((label, index) => {
+            label.addEventListener('click', () => {
+                if (index === 0) go('home');
+                else if (index === 1) go('game');
+                else if (index === 2) go('contact');
+            });
+        });
+
         const G = {
             valorant: { n: 'Valorant Mobile', d: 'FPS Chiến Thuật', i: 'images/valorant.jpg', v: 'video/video_valorant.MP4' },
             naruto: { n: 'Naruto Mobile', d: 'Ninja Huyền Thoại', i: 'images/naruto.jpg', v: 'video/video_naruto.mov' },
@@ -392,7 +660,7 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // --- HIỆU ỨNG CLICK RIPPLE ---
+        // --- HIỆU ỨNG CLICK RIPPLE CƠ BẢN CỦA WEB ---
         document.addEventListener('click', function(e) {
             const target = e.target.closest('.ripple-btn');
             if (!target) return;
@@ -416,7 +684,14 @@
         });
 
         // --- ROUTER ---
-        function go(route) { window.location.hash = '#' + route; }
+        function go(route) { 
+            window.location.hash = '#' + route; 
+            // Cập nhật trạng thái Radio
+            const radios = document.querySelectorAll('.radio-inputs input');
+            if(route === 'home') radios[0].checked = true;
+            else if(route === 'game') radios[1].checked = true;
+            else if(route === 'contact') radios[2].checked = true;
+        }
         function goVideo(id) { if (G[id]) window.location.hash = '#video/' + id; }
         function goContactFromVideo() {
             if (currentGame) sessionStorage.setItem('game', JSON.stringify(G[currentGame]));
