@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hỗ Trợ Apple ID - Game Trung</title>
     <style>
-        /* Reset & Font */
+        /* Import Font chữ xịn */
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&display=swap');
         
         * {
@@ -14,6 +14,7 @@
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -24,11 +25,15 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+            /* Hiệu ứng lưới mờ dưới nền */
+            background-image: 
+                linear-gradient(rgba(255, 0, 60, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
         }
 
-        /* Hiệu ứng ánh sáng đỏ mờ ở nền */
-        body::before {
-            content: '';
+        /* Ánh sáng đỏ tỏa ra từ trung tâm */
+        .glow {
             position: fixed;
             top: 50%;
             left: 50%;
@@ -42,179 +47,247 @@
 
         .container {
             width: 100%;
-            max-width: 500px;
-            padding: 30px 20px;
+            max-width: 480px;
+            padding: 40px 20px;
             position: relative;
             z-index: 1;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 25px;
         }
 
-        /* KHU VỰC TIÊU ĐỀ */
+        /* --- TIÊU ĐỀ --- */
         .title-area {
             text-align: center;
-            margin-bottom: 10px;
+            position: relative;
         }
 
         .sub-title {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 700;
             color: #ffeb3b;
-            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.6);
             transform: skewX(-10deg);
             margin-bottom: -5px;
             position: relative;
             z-index: 2;
+            letter-spacing: 2px;
         }
 
         .main-title {
-            font-size: 60px;
+            font-size: 65px;
             font-weight: 900;
             font-style: italic;
             color: white;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 0, 60, 0.8);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 50px rgba(255, 0, 60, 0.8);
             line-height: 1;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             transform: skewX(-10deg);
+            margin-bottom: 10px;
         }
 
         .banner {
-            background: #ff003c;
+            background: linear-gradient(90deg, #ff003c, #ff4d6d);
             transform: skewX(-10deg);
-            padding: 10px;
-            margin: 15px auto;
-            width: 90%;
+            padding: 12px;
+            margin: 0 auto;
+            width: 100%;
             border: 2px solid white;
             border-radius: 5px;
-            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+            box-shadow: 0 0 25px rgba(255, 0, 60, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng vệt sáng lướt qua banner */
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% { left: 200%; }
         }
 
         .banner h3 {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 900;
             letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .banner p {
-            font-size: 9px;
+            font-size: 10px;
             margin-top: 5px;
             font-weight: 700;
+            color: #ffeb3b;
         }
 
-        /* KHU VỰC NÚT GAME */
+        /* --- KHU VỰC NÚT GAME --- */
         .game-grid {
             display: flex;
             justify-content: center;
             gap: 15px;
-            margin: 10px 0;
+            margin: 15px 0;
         }
 
         .game-card {
             background: #111;
             border: 2px solid #333;
-            border-radius: 15px;
-            padding: 8px;
-            width: 95px;
-            height: 95px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            border-radius: 18px;
+            padding: 6px;
+            width: 110px;
+            height: 110px;
             cursor: pointer;
-            text-decoration: none;
             position: relative;
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            overflow: hidden;
+            text-decoration: none;
+            /* Hiệu ứng đổ bóng viền */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Khung viền phát sáng chạy vòng quanh */
+        .game-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            background: linear-gradient(45deg, #ff003c, transparent, transparent, #ff003c);
+            background-size: 200% 200%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: borderGlow 2s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .game-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
         }
 
-        /* Hiệu ứng khi lướt chuột vào nút game */
+        /* Hiệu ứng khi lướt chuột */
         .game-card:hover {
-            border-color: #ff003c;
-            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6), inset 0 0 15px rgba(255, 0, 60, 0.3);
-            transform: translateY(-5px) scale(1.05);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 0, 60, 0.4);
+            border-color: transparent;
         }
 
-        /* Hiệu ứng bấm (lún xuống) */
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Hiệu ứng click bấm */
         .game-card:active {
-            transform: translateY(2px) scale(0.95);
-            box-shadow: 0 0 30px rgba(255, 0, 60, 1);
+            transform: translateY(2px) scale(0.92);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
         }
 
-        /* KHU VỰC LIÊN HỆ */
+        /* --- KHU VỰC LIÊN HỆ --- */
         .contact-section {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 10px;
         }
 
         .contact-section h3 {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
             font-style: italic;
             color: white;
-            text-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.8);
             margin-bottom: 15px;
             letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .contact-buttons {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 15px;
         }
 
-        /* Nút liên hệ */
+        /* Nút Discord & Tiktok */
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 15px;
-            border-radius: 30px;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 900;
             text-decoration: none;
             color: white;
             transition: all 0.2s ease;
-            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
         }
 
+        .btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Nút Discord */
         .btn-discord {
-            background: linear-gradient(45deg, #ff003c, #ff4d6d);
+            background: linear-gradient(45deg, #ff003c, #b3002a);
+            border: 1px solid #ff4d6d;
             box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
         }
 
+        /* Nút TikTok */
         .btn-tiktok {
-            background: linear-gradient(45deg, #111, #333);
-            border: 1px solid #ff003c;
-            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+            background: linear-gradient(45deg, #111, #2a2a2a);
+            border: 1px solid #555;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-tiktok:hover {
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px rgba(255, 0, 60, 0.8);
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.2);
         }
 
         .btn:active {
-            transform: scale(0.95);
+            transform: translateY(1px) scale(0.95);
         }
 
-        /* Responsive */
+        /* Responsive cho đt nhỏ */
         @media (max-width: 400px) {
             .main-title { font-size: 45px; }
-            .game-card { width: 80px; height: 80px; }
+            .game-card { width: 85px; height: 85px; }
             .banner h3 { font-size: 14px; }
+            .banner p { font-size: 8px; }
         }
     </style>
 </head>
 <body>
+
+    <div class="glow"></div>
 
     <div class="container">
         
@@ -228,32 +301,32 @@
             </div>
         </div>
 
-        <!-- NÚT GAME (BẤM VÀO LÀ QUA DISCORD) -->
+        <!-- NÚT GAME -->
         <div class="game-grid">
-            <!-- Nút Valorant -->
+            <!-- Valorant -->
             <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
-                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334067424464977/F9692AB4-EDE5-48EE-80F7-2D4407E93819.png" alt="Valorant">
+                <img src="valorant.jpg" alt="Valorant">
             </a>
-            <!-- Nút Naruto -->
+            <!-- Naruto -->
             <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
-                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334063221645383/IMG_6990.png" alt="Naruto">
+                <img src="naruto.jpg" alt="Naruto">
             </a>
-            <!-- Nút Luffy -->
+            <!-- Luffy -->
             <a href="https://discord.com/users/376774689961279499" target="_blank" class="game-card">
-                <img src="https://cdn.discordapp.com/attachments/1576626253316882437/1579334059237318666/IMG_6991.png" alt="One Piece">
+                <img src="luffy.jpg" alt="One Piece">
             </a>
         </div>
 
-        <!-- LIÊN HỆ TRỰC TIẾP -->
+        <!-- LIÊN HỆ -->
         <div class="contact-section">
             <h3>LIÊN HỆ NGAY</h3>
             <div class="contact-buttons">
                 <a href="https://discord.com/users/376774689961279499" target="_blank" class="btn btn-discord">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
                     DISCORD
                 </a>
                 <a href="https://www.tiktok.com/@096wsp?_r=1&_t=ZS-9C18oiN5f0f" target="_blank" class="btn btn-tiktok">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
+                    <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
                     TIKTOK
                 </a>
             </div>
