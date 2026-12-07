@@ -82,12 +82,6 @@
             box-shadow: 0 4px 15px var(--primary-glow);
         }
         .btn-primary:hover { background: #6ee7b7; box-shadow: 0 6px 20px rgba(52, 211, 153, 0.3); }
-        .btn-secondary {
-            background: var(--surface);
-            color: var(--primary);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
         /* --- ĐỒNG HỒ VIỆT NAM --- */
         .clock-widget {
@@ -128,16 +122,11 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .home-title span { color: var(--primary); -webkit-text-fill-color: var(--primary); }
-        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; margin-bottom: 30px; }
-        
-        /* Wrapper để căn giữa thanh Radio */
-        .radio-wrapper { margin-bottom: 40px; display: flex; justify-content: center; }
-
-        .home-actions { display: flex; gap: 16px; }
+        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; }
 
         /* --- TRANG GAME (BENTO BOX STYLE) --- */
-        .game-layout { padding: 120px 0 80px; }
-        .page-header { margin-bottom: 48px; }
+        .game-layout { padding: 120px 0 80px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .page-header { margin-bottom: 48px; text-align: center; }
         .page-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
         .page-header p { color: var(--text-muted); font-size: 15px; }
 
@@ -159,7 +148,6 @@
         .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.6s; opacity: 0.7; }
         .card:hover img { transform: scale(1.08); opacity: 0.9; }
         
-        /* Lớp phủ đen mỏng, không che khuất ảnh */
         .card::after {
             content: ''; position: absolute; inset: 0; z-index: 1;
             background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
@@ -170,7 +158,7 @@
         .card-info p { font-size: 13px; color: var(--primary); font-weight: 600; }
 
         /* --- TRANG VIDEO --- */
-        .video-layout { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 120px 24px 60px; }
+        .video-layout { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 24px; }
         .video-container { width: 100%; max-width: 900px; }
         
         .video-box {
@@ -189,7 +177,7 @@
         .video-text p { color: var(--text-muted); font-size: 15px; }
 
         /* --- TRANG LIÊN HỆ --- */
-        .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px; }
+        .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 100px 24px; }
         
         .contact-box {
             width: 100%; max-width: 550px; background: var(--surface);
@@ -203,7 +191,7 @@
             width: 120px; height: 120px; margin: 0 auto 24px;
             border-radius: 50%; overflow: hidden; background: #000;
             border: 3px solid var(--primary);
-            padding: 3px; /* Tạo viền kép đẹp mắt */
+            padding: 3px;
             box-shadow: 0 0 20px var(--primary-glow);
         }
         .contact-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
@@ -228,18 +216,10 @@
         }
         .social-btn svg { width: 20px; height: 20px; fill: currentColor; }
         
-        .social-btn.discord:hover { 
-            background: rgba(88, 101, 242, 0.1); 
-            border-color: #5865F2; 
-            color: #fff; 
-        }
-        .social-btn.tiktok:hover { 
-            background: rgba(255, 255, 255, 0.05); 
-            border-color: #fff; 
-            color: #fff; 
-        }
+        .social-btn.discord:hover { background: rgba(88, 101, 242, 0.1); border-color: #5865F2; color: #fff; }
+        .social-btn.tiktok:hover { background: rgba(255, 255, 255, 0.05); border-color: #fff; color: #fff; }
 
-        /* --- NÚT QUAY LẠI --- */
+        /* --- NÚT QUAY LẠI (Dùng cho trang Video) --- */
         .nav-back {
             position: fixed; top: 24px; left: 24px; z-index: 100;
             display: inline-flex; align-items: center; gap: 8px;
@@ -254,12 +234,10 @@
         @media (max-width: 768px) {
             .game-grid { grid-template-columns: 1fr; gap: 16px; }
             .card { aspect-ratio: 16/9; }
-            .home-actions { flex-direction: column; width: 100%; max-width: 300px; }
-            .btn { width: 100%; }
             .video-meta { flex-direction: column; text-align: center; align-items: stretch; gap: 16px; }
             .contact-box { padding: 32px 24px; }
-            .nav-back { top: 16px; left: 16px; padding: 10px 16px; }
-            .clock-widget { bottom: 16px; right: 16px; font-size: 12px; padding: 8px 12px; }
+            .nav-back { top: auto; bottom: 24px; left: 24px; }
+            .clock-widget { bottom: 24px; right: 24px; }
         }
 
 
@@ -267,16 +245,20 @@
         /* ================= UIVERSE RADIO COMPONENT =============== */
         /* ========================================================= */
         
-        /* Đã đổi màu sang tông Xanh Lá (Emerald) để hợp với website */
+        .radio-wrapper {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+
         .radio-inputs {
             position: relative;
             display: flex;
             flex-wrap: wrap;
             border-radius: 1rem;
-            /* Đổi nền thành màu tối để hợp với web */
             background: linear-gradient(145deg, #101613, #16201b);
             box-sizing: border-box;
-            /* Đổi bóng đổ sang màu tối */
             box-shadow:
                 5px 5px 15px rgba(0, 0, 0, 0.6),
                 -5px -5px 15px rgba(52, 211, 153, 0.05);
@@ -307,7 +289,6 @@
             color: var(--text-muted);
             font-weight: 600;
             font-family: inherit;
-            /* Nền tối cho từng ô */
             background: linear-gradient(145deg, #101613, #0b100d);
             box-shadow:
                 3px 3px 6px rgba(0, 0, 0, 0.4),
@@ -317,7 +298,6 @@
         }
 
         .radio-inputs .radio input:checked + .name {
-            /* Màu khi được chọn: Xanh lá */
             background: linear-gradient(145deg, var(--primary), var(--primary-dark));
             color: #000;
             font-weight: 700;
@@ -493,13 +473,40 @@
             100% { opacity: 1; }
         }
         
-        /* Mobile nhỏ thì thu gọn thanh radio */
-        @media (max-width: 400px) {
-            .radio-inputs { width: 100%; max-width: 280px; font-size: 13px; }
+        @media (max-width: 768px) {
+            .radio-wrapper {
+                position: relative;
+                top: 0; right: 0;
+                margin-bottom: 30px;
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+            .radio-inputs { width: 100%; max-width: 320px; }
+            /* Đẩy container xuống để không bị đè */
+            .container { padding-top: 24px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- THANH ĐIỀU HƯỚNG (RADIO MENU) - HIỂN THỊ Ở MỌI TRANG -->
+    <div class="radio-wrapper">
+        <div class="radio-inputs">
+            <label class="radio">
+                <input checked="" name="radio" type="radio" />
+                <span class="name">Home</span>
+            </label>
+            <label class="radio">
+                <input name="radio" type="radio" />
+                <span class="name">Game</span>
+            </label>
+            <label class="radio">
+                <input name="radio" type="radio" />
+                <span class="name">Contact</span>
+            </label>
+        </div>
+    </div>
 
     <!-- Đồng hồ Giờ Việt Nam -->
     <div class="clock-widget">
@@ -512,35 +519,11 @@
         <div class="container home-layout">
             <h1 class="home-title">Apple ID<br><span>Store</span></h1>
             <p class="home-desc">Dịch vụ cho mượn tài khoản tải game quốc tế nhanh chóng, an toàn và bảo mật tuyệt đối.</p>
-            
-            <!-- UIVERSE COMPONENT ĐÃ ĐƯỢC TÍCH HỢP -->
-            <div class="radio-wrapper">
-                <div class="radio-inputs">
-                  <label class="radio">
-                    <input checked="" name="radio" type="radio" />
-                    <span class="name">Home</span>
-                  </label>
-                  <label class="radio">
-                    <input name="radio" type="radio" />
-                    <span class="name">Game</span>
-                  </label>
-                  <label class="radio">
-                    <input name="radio" type="radio" />
-                    <span class="name">Contact</span>
-                  </label>
-                </div>
-            </div>
-
-            <div class="home-actions">
-                <a href="#game" onclick="go('game'); return false;" class="btn btn-primary ripple-btn">Khám phá Game</a>
-                <a href="#contact" onclick="go('contact'); return false;" class="btn btn-secondary ripple-btn">Liên hệ</a>
-            </div>
         </div>
     </div>
 
     <!-- TRANG GAME -->
     <div id="page-game" class="page">
-        <a href="#home" onclick="go('home'); return false;" class="nav-back ripple-btn">&larr; Trang chủ</a>
         <div class="container game-layout">
             <div class="page-header">
                 <h1>Thư viện Game</h1>
@@ -574,7 +557,7 @@
 
     <!-- TRANG VIDEO -->
     <div id="page-video" class="page">
-        <a href="#game" onclick="go('game'); return false;" class="nav-back ripple-btn">&larr; Thư viện</a>
+        <a href="#game" onclick="go('game'); return false;" class="nav-back ripple-btn">&larr; Quay lại</a>
         <div class="video-layout">
             <div class="video-container">
                 <div class="video-box">
@@ -593,7 +576,6 @@
 
     <!-- TRANG LIÊN HỆ -->
     <div id="page-contact" class="page">
-        <a href="#home" onclick="go('home'); return false;" class="nav-back ripple-btn">&larr; Trang chủ</a>
         <div class="container contact-layout">
             <div class="contact-box">
                 
@@ -686,11 +668,6 @@
         // --- ROUTER ---
         function go(route) { 
             window.location.hash = '#' + route; 
-            // Cập nhật trạng thái Radio
-            const radios = document.querySelectorAll('.radio-inputs input');
-            if(route === 'home') radios[0].checked = true;
-            else if(route === 'game') radios[1].checked = true;
-            else if(route === 'contact') radios[2].checked = true;
         }
         function goVideo(id) { if (G[id]) window.location.hash = '#video/' + id; }
         function goContactFromVideo() {
@@ -703,6 +680,12 @@
             const pages = { home: 'page-home', game: 'page-game', video: 'page-video', contact: 'page-contact' };
             
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+            // Cập nhật trạng thái nút Radio dựa vào URL
+            const radios = document.querySelectorAll('.radio-inputs input');
+            if (hash === 'game' || hash.startsWith('video/')) radios[1].checked = true;
+            else if (hash === 'contact') radios[2].checked = true;
+            else radios[0].checked = true; // Home hoặc các trang lỗi
 
             if (hash.startsWith('video/')) {
                 const id = hash.split('/')[1];
