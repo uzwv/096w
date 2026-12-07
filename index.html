@@ -5,163 +5,282 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apple ID Premium</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg: #050505;
+            --surface: #111111;
+            --primary: #10b981; /* Xanh lá chủ đạo */
+            --primary-hover: #059669;
+            --text: #ffffff;
+            --text-muted: #888888;
+        }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #000; color: #ededed; font-family: 'Inter', sans-serif; min-height: 100vh; }
-        
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
         .page { display: none; min-height: 100vh; flex-direction: column; }
-        .page.active { display: flex; animation: fade 0.4s ease; }
-        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-        .container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .page.active { display: flex; animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Nút & Liên kết */
-        .btn { padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 600; text-decoration: none; text-align: center; transition: 0.2s; cursor: pointer; border: none; }
-        .btn-primary { background: #fff; color: #000; }
-        .btn-primary:hover { transform: translateY(-2px); }
-        .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-        .nav-back { position: fixed; top: 20px; left: 20px; z-index: 10; padding: 10px 16px; border-radius: 100px; font-size: 14px; color: #a1a1aa; text-decoration: none; background: rgba(20,20,20,0.8); border: 1px solid rgba(255,255,255,0.1); }
-        .nav-back:hover { color: #fff; }
+        .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
-        /* Home */
-        .home { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
-        .home h1 { font-size: clamp(50px, 10vw, 90px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-bottom: 20px; }
-        .home h1 span { color: #ff3b30; }
-        .home p { color: #a1a1aa; max-width: 500px; margin-bottom: 40px; line-height: 1.6; }
-        .home .actions { display: flex; gap: 12px; }
+        /* --- HIỆU ỨNG CLICK RIPPLE (GỢN SÓNG) --- */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s, transform 0.1s;
+            cursor: pointer;
+            user-select: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ripple-btn:active { transform: scale(0.98); }
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.25);
+            pointer-events: none;
+        }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
-        /* Game */
-        .game-layout { padding: 100px 0 60px; }
-        .header { text-align: center; margin-bottom: 40px; }
-        .header h1 { font-size: clamp(32px, 5vw, 48px); margin-bottom: 10px; }
-        .header p { color: #a1a1aa; }
+        /* --- NÚT BẤM --- */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+        .btn-primary:hover { background: var(--primary-hover); box-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* --- TRANG CHỦ --- */
+        .home-layout {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+        }
+        .home-title {
+            font-size: clamp(60px, 12vw, 110px);
+            font-weight: 700; line-height: 1;
+            letter-spacing: -0.04em; margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 0%, #666 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .home-title span { color: var(--primary); -webkit-text-fill-color: var(--primary); }
+        .home-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; line-height: 1.6; margin-bottom: 48px; }
+        .home-actions { display: flex; gap: 16px; }
+
+        /* --- TRANG GAME --- */
+        .game-layout { padding: 120px 0 80px; }
+        .page-header { text-align: center; margin-bottom: 60px; }
+        .page-header h1 { font-size: 48px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .page-header p { color: var(--text-muted); font-size: 16px; }
+
+        .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .card { position: relative; aspect-ratio: 3/4; border-radius: 20px; overflow: hidden; text-decoration: none; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: flex-end; transition: 0.3s; }
-        .card:hover { transform: translateY(-5px); border-color: rgba(255,59,48,0.5); }
-        .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 70%); }
-        .card-info { position: relative; z-index: 2; padding: 20px; }
-        .card-info h3 { font-size: 18px; color: #fff; margin-bottom: 4px; }
-        .card-info p { font-size: 12px; color: #a1a1aa; }
-        .card-badge { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 8px; border-radius: 100px; background: rgba(0,0,0,0.6); font-size: 10px; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); }
+        .card {
+            position: relative; aspect-ratio: 3/4; border-radius: 24px; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+        
+        .card::after {
+            content: ''; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 70%);
+        }
+        
+        .card-info { position: relative; z-index: 2; padding: 24px; pointer-events: none; }
+        .card-info h3 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+        .card-info p { font-size: 13px; color: var(--primary); font-weight: 500; }
 
-        /* Video */
-        .video-layout { padding: 100px 0; display: flex; flex-direction: column; align-items: center; }
-        .video-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        /* --- TRANG VIDEO --- */
+        .video-layout { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 120px 24px 60px; }
+        .video-container { width: 100%; max-width: 900px; }
+        
+        .video-box {
+            width: 100%; aspect-ratio: 16/9; background: #000;
+            border-radius: 24px; overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
         .video-box video { width: 100%; height: 100%; object-fit: contain; }
-        .video-bar { width: 100%; margin-top: 20px; padding: 20px; background: #111; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,0.1); gap: 20px; }
-        .video-bar-info { display: flex; align-items: center; gap: 16px; }
-        .video-bar img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
-        .video-bar h2 { font-size: 20px; margin-bottom: 4px; }
+        
+        .video-meta {
+            margin-top: 32px; display: flex; justify-content: space-between;
+            align-items: center; gap: 20px;
+        }
+        .video-text h2 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+        .video-text p { color: var(--text-muted); font-size: 16px; }
 
-        /* Contact */
-        .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 100px 20px; }
-        .contact-box { width: 100%; max-width: 650px; background: #111; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px; display: flex; gap: 30px; align-items: center; }
-        .contact-img { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+        /* --- TRANG LIÊN HỆ --- */
+        .contact-layout { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px; }
+        
+        .contact-box {
+            width: 100%; max-width: 600px; background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 32px;
+            padding: 60px 40px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .contact-img {
+            width: 120px; height: 120px; margin: 0 auto 32px;
+            border-radius: 24px; overflow: hidden; background: #000;
+            border: 2px solid var(--primary);
+            display: flex; align-items: center; justify-content: center;
+        }
         .contact-img img { width: 100%; height: 100%; object-fit: cover; display: none; }
         .contact-img img.active { display: block; }
-        .contact-info { flex: 1; }
-        .contact-info h1 { font-size: 32px; margin-bottom: 10px; }
-        .contact-info p { color: #a1a1aa; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
-        .social-btn { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 12px; background: rgba(255,255,255,0.05); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
-        .social-btn:hover { background: rgba(255,255,255,0.1); }
-        .social-btn svg { width: 20px; height: 20px; }
+        
+        .contact-box h1 { font-size: 36px; font-weight: 600; margin-bottom: 16px; }
+        .contact-box p { color: var(--text-muted); margin-bottom: 40px; font-size: 16px; line-height: 1.6; }
+        
+        .social-links { display: flex; flex-direction: column; gap: 16px; }
+        .social-btn {
+            width: 100%; padding: 20px; border-radius: 16px;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text); font-size: 16px; font-weight: 600;
+        }
+        .social-btn:hover { background: rgba(16, 185, 129, 0.1); border-color: var(--primary); color: var(--primary); }
 
-        /* Mobile */
+        /* --- NÚT QUAY LẠI --- */
+        .nav-back {
+            position: fixed; top: 24px; left: 24px; z-index: 100;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 20px; border-radius: 100px;
+            font-size: 14px; color: var(--text-muted); text-decoration: none;
+            background: rgba(20,20,20,0.6); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+        }
+        .nav-back:hover { color: var(--primary); border-color: var(--primary); }
+
+        /* --- MOBILE --- */
         @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; gap: 12px; }
-            .card { aspect-ratio: 16/9; } /* Điện thoại chuyển card ngang cho gọn */
-            .card::after { background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); }
-            .card-info { padding: 16px; }
-            .home .actions { flex-direction: column; width: 100%; max-width: 300px; }
+            .game-grid { grid-template-columns: 1fr; gap: 20px; max-width: 380px; margin: 0 auto; }
+            .card { aspect-ratio: 16/9; }
+            .card-info { padding: 20px; }
+            .home-actions { flex-direction: column; width: 100%; max-width: 300px; }
             .btn { width: 100%; }
-            .contact-box { flex-direction: column; text-align: center; padding: 30px 20px; gap: 20px; }
-            .video-bar { flex-direction: column; text-align: center; }
-            .video-bar-info { flex-direction: column; }
-            .video-bar .btn { width: 100%; }
+            .video-meta { flex-direction: column; text-align: center; align-items: stretch; }
+            .video-text h2 { font-size: 24px; }
+            .contact-box { padding: 40px 24px; }
+            .nav-back { top: 16px; left: 16px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HOME -->
+    <!-- TRANG CHỦ -->
     <div id="page-home" class="page active">
-        <div class="container home">
-            <h1>Apple ID<br><span>Premium</span></h1>
-            <p>Dịch vụ cho mượn Apple ID tải game Trung Quốc. Nhanh chóng, bảo mật và miễn phí.</p>
-            <div class="actions">
-                <a href="#game" onclick="go('game'); return false;" class="btn btn-primary">Khám phá Game</a>
-                <a href="#contact" onclick="go('contact'); return false;" class="btn btn-secondary">Liên hệ</a>
+        <div class="container home-layout">
+            <h1 class="home-title">Apple ID<br><span>Premium</span></h1>
+            <p class="home-desc">Dịch vụ cho mượn Apple ID tải game quốc tế. Nhanh chóng, bảo mật và hoàn toàn miễn phí.</p>
+            <div class="home-actions">
+                <a href="#game" onclick="go('game'); return false;" class="btn btn-primary ripple-btn">Khám phá Game</a>
+                <a href="#contact" onclick="go('contact'); return false;" class="btn btn-secondary ripple-btn">Liên hệ ngay</a>
             </div>
         </div>
     </div>
 
-    <!-- GAME -->
+    <!-- TRANG GAME -->
     <div id="page-game" class="page">
-        <a href="#home" onclick="go('home'); return false;" class="nav-back">← Trang chủ</a>
+        <a href="#home" onclick="go('home'); return false;" class="nav-back ripple-btn">&larr; Trang chủ</a>
         <div class="container game-layout">
-            <div class="header">
-                <h1>Chọn game</h1>
-                <p>Xem video và nhận Apple ID</p>
+            <div class="page-header">
+                <h1>Thư viện Game</h1>
+                <p>Chọn game để xem giới thiệu và nhận ID</p>
             </div>
-            <div class="grid">
-                <a href="#video/valorant" onclick="goVideo('valorant'); return false;" class="card">
+            <div class="game-grid">
+                <!-- Game 1 -->
+                <a href="#video/valorant" onclick="goVideo('valorant'); return false;" class="card ripple-btn">
                     <img src="images/valorant.jpg" alt="Valorant" onerror="this.style.display='none'">
-                    <div class="card-badge">▶ VIDEO</div>
-                    <div class="card-info"><h3>Valorant Mobile</h3><p>FPS chiến thuật</p></div>
-                </a>
-                <a href="#video/naruto" onclick="goVideo('naruto'); return false;" class="card">
-                    <img src="images/naruto.jpg" alt="Naruto" onerror="this.style.display='none'">
-                    <div class="card-badge">▶ VIDEO</div>
-                    <div class="card-info"><h3>Naruto Mobile</h3><p>Ninja huyền thoại</p></div>
-                </a>
-                <a href="#video/luffy" onclick="goVideo('luffy'); return false;" class="card">
-                    <img src="images/luffy.jpg" alt="One Piece" onerror="this.style.display='none'">
-                    <div class="card-badge">▶ VIDEO</div>
-                    <div class="card-info"><h3>One Piece</h3><p>Hải tặc vĩ đại</p></div>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIDEO -->
-    <div id="page-video" class="page">
-        <a href="#game" onclick="go('game'); return false;" class="nav-back">← Danh sách game</a>
-        <div class="container video-layout">
-            <div class="video-box">
-                <video id="vid" controls playsinline preload="metadata"></video>
-            </div>
-            <div class="video-bar">
-                <div class="video-bar-info">
-                    <img id="v-img" src="" alt="">
-                    <div>
-                        <h2 id="v-title"></h2>
-                        <p id="v-desc" style="color:#a1a1aa;font-size:14px;"></p>
+                    <div class="card-info">
+                        <h3>Valorant Mobile</h3>
+                        <p>FPS Chiến Thuật</p>
                     </div>
-                </div>
-                <a href="#contact" onclick="goContactFromVideo(); return false;" class="btn btn-primary">Nhận Apple ID</a>
+                </a>
+                <!-- Game 2 -->
+                <a href="#video/naruto" onclick="goVideo('naruto'); return false;" class="card ripple-btn">
+                    <img src="images/naruto.jpg" alt="Naruto" onerror="this.style.display='none'">
+                    <div class="card-info">
+                        <h3>Naruto Mobile</h3>
+                        <p>Ninja Huyền Thoại</p>
+                    </div>
+                </a>
+                <!-- Game 3 -->
+                <a href="#video/luffy" onclick="goVideo('luffy'); return false;" class="card ripple-btn">
+                    <img src="images/luffy.jpg" alt="One Piece" onerror="this.style.display='none'">
+                    <div class="card-info">
+                        <h3>One Piece</h3>
+                        <p>Hải Tặc Vĩ Đại</p>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- CONTACT -->
+    <!-- TRANG VIDEO -->
+    <div id="page-video" class="page">
+        <a href="#game" onclick="go('game'); return false;" class="nav-back ripple-btn">&larr; Thư viện</a>
+        <div class="video-layout">
+            <div class="video-container">
+                <div class="video-box">
+                    <video id="vid" controls playsinline preload="metadata"></video>
+                </div>
+                <div class="video-meta">
+                    <div class="video-text">
+                        <h2 id="v-title">Đang tải...</h2>
+                        <p id="v-desc">Video giới thiệu</p>
+                    </div>
+                    <a href="#contact" onclick="goContactFromVideo(); return false;" class="btn btn-primary ripple-btn">Nhận Apple ID</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANG LIÊN HỆ -->
     <div id="page-contact" class="page">
-        <a href="#home" onclick="go('home'); return false;" class="nav-back">← Trang chủ</a>
+        <a href="#home" onclick="go('home'); return false;" class="nav-back ripple-btn">&larr; Trang chủ</a>
         <div class="container contact-layout">
             <div class="contact-box">
                 <div class="contact-img">
                     <img id="c-img" src="" alt="" onerror="this.classList.remove('active')">
                 </div>
-                <div class="contact-info">
-                    <h1>Liên hệ</h1>
-                    <p id="c-desc">Liên hệ ngay để nhận Apple ID và bắt đầu tải game.</p>
-                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="social-btn">
-                        <svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/></svg>
+                <h1>Liên hệ</h1>
+                <p id="c-desc">Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.</p>
+                
+                <div class="social-links">
+                    <a href="https://discord.com/users/376774689961279499" target="_blank" class="social-btn ripple-btn">
                         Discord
                     </a>
-                    <a href="https://www.tiktok.com/@096wsp" target="_blank" class="social-btn">
-                        <svg fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
+                    <a href="https://www.tiktok.com/@096wsp" target="_blank" class="social-btn ripple-btn">
                         TikTok
                     </a>
                 </div>
@@ -170,17 +289,36 @@
     </div>
 
     <script>
+        // Dữ liệu Game
         const G = {
-            valorant: { n: 'Valorant Mobile', d: 'FPS chiến thuật', i: 'images/valorant.jpg', v: 'video/video_valorant.MP4' },
-            naruto: { n: 'Naruto Mobile', d: 'Ninja huyền thoại', i: 'images/naruto.jpg', v: 'video/video_naruto.mov' },
-            luffy: { n: 'One Piece', d: 'Hải tặc vĩ đại', i: 'images/luffy.jpg', v: 'video/video_luffy.MP4' }
+            valorant: { n: 'Valorant Mobile', d: 'FPS Chiến Thuật', i: 'images/valorant.jpg', v: 'video/video_valorant.MP4' },
+            naruto: { n: 'Naruto Mobile', d: 'Ninja Huyền Thoại', i: 'images/naruto.jpg', v: 'video/video_naruto.mov' },
+            luffy: { n: 'One Piece', d: 'Hải Tặc Vĩ Đại', i: 'images/luffy.jpg', v: 'video/video_luffy.MP4' }
         };
 
         let currentGame = null;
 
-        function go(route) {
-            window.location.hash = '#' + route;
-        }
+        // --- HIỆU ỨNG CLICK RIPPLE ---
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('.ripple-btn');
+            if (!target) return;
+
+            const rect = target.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+
+            target.appendChild(ripple);
+
+            setTimeout(() => { ripple.remove(); }, 600);
+        });
+
+        // --- ĐIỀU HƯỚNG (ROUTER) ---
+        function go(route) { window.location.hash = '#' + route; }
 
         function goVideo(id) {
             if (G[id]) window.location.hash = '#video/' + id;
@@ -192,38 +330,47 @@
         }
 
         function router() {
-            const hash = window.location.hash.replace('#', '');
+            const hash = window.location.hash.replace('#', '') || 'home';
             const pages = { home: 'page-home', game: 'page-game', video: 'page-video', contact: 'page-contact' };
             
+            // Ẩn tất cả trang
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
+            // Xử lý logic trang Video
             if (hash.startsWith('video/')) {
                 const id = hash.split('/')[1];
                 if (G[id]) {
                     currentGame = id;
                     document.getElementById('page-video').classList.add('active');
                     document.getElementById('vid').src = G[id].v;
-                    document.getElementById('v-img').src = G[id].i;
                     document.getElementById('v-title').textContent = G[id].n;
                     document.getElementById('v-desc').textContent = G[id].d;
-                } else { window.location.hash = '#game'; }
+                } else {
+                    window.location.hash = '#game';
+                }
             } 
+            // Xử lý các trang cơ bản
             else if (pages[hash]) {
                 document.getElementById(pages[hash]).classList.add('active');
+                
+                // Cập nhật ảnh bên trang Liên Hệ
                 if (hash === 'contact') {
                     const saved = sessionStorage.getItem('game');
                     const img = document.getElementById('c-img');
                     if (saved) {
                         const g = JSON.parse(saved);
-                        img.src = g.i; img.classList.add('active');
-                        document.getElementById('c-desc').textContent = `Đã chọn ${g.n}. Kết nối ngay để nhận tài khoản.`;
+                        img.src = g.i; 
+                        img.classList.add('active');
+                        document.getElementById('c-desc').textContent = `Bạn đã chọn ${g.n}. Nhấn vào biểu mẫu bên dưới để nhận tài khoản.`;
                     } else {
                         img.classList.remove('active');
-                        document.getElementById('c-desc').textContent = 'Liên hệ ngay để nhận Apple ID và bắt đầu tải game.';
+                        document.getElementById('c-desc').textContent = 'Kết nối với chúng tôi để nhận tài khoản và bắt đầu tải game ngay lập tức.';
                     }
                 }
             } 
-            else { window.location.hash = '#home'; }
+            else {
+                window.location.hash = '#home';
+            }
             window.scrollTo(0, 0);
         }
 
